@@ -1,0 +1,521 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="build" content="2026-12-13T12:03:36+01:00"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#fcfaf6"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/app-icon-180.png"><meta name="apple-mobile-web-app-title" content="Wochenende"><meta name="application-name" content="Wochenende"><link rel="icon" type="image/png" sizes="64x64" href="assets/app-icon-64.png"><link rel="manifest" href="manifest.webmanifest">
+<title>Familienzeit</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#102644;--mut:#506079;--blue:#245683;--soft:#edf3fa;--line:#dde3eb;--card:white;--green:#186143;--hd:Georgia,serif;--tx:"Avenir Next","Segoe UI",Arial,sans-serif;scroll-padding-top:132px}
+body{margin:0;background:#fcfaf6;color:var(--ink);font:16px/1.5 var(--tx);overflow-wrap:anywhere;padding-bottom:env(safe-area-inset-bottom)}
+[hidden]{display:none!important}
+.wrap{width:min(1190px,calc(100% - 32px - env(safe-area-inset-left) - env(safe-area-inset-right)));margin:auto}
+h1,h2,h3,.logo{font:700 29px/1.09 var(--hd);letter-spacing:-.035em;margin:0;text-wrap:pretty}
+button,input,select,a{font:inherit;color:inherit;accent-color:var(--ink)}
+button,a,.row,.logo,nav,.line,.actions,.bar,.tools{display:flex;align-items:center;gap:8px}
+button,a,input,select{min-height:44px}
+button,a{font-weight:600;cursor:pointer;font-size:14px}
+button{border:none;background:none;justify-content:center;padding:0}
+a{text-underline-offset:4px;color:#245683}
+:focus-visible{outline:3px solid #1977d2;outline-offset:2px;box-shadow:0 0 0 3px white}
+svg{flex:none;width:19px;height:19px}
+header{background:#fffefa;padding-top:env(safe-area-inset-top)}
+.bar,.tools,.between{justify-content:space-between;flex-wrap:wrap}
+.logo{font-size:27px;height:55px}
+.logo svg{width:34px;height:34px}
+nav{order:3;width:100%;justify-content:space-between}
+nav button{color:var(--mut);border-bottom:3px solid transparent;gap:5px}
+nav button[aria-pressed=true]{color:var(--ink);border-color:#f58543}
+nav button[aria-pressed=true] svg,.place svg{color:#d85c1b}
+.place{font-size:14px;font-weight:bold}
+.cover{position:relative;background:linear-gradient(125deg,#0d213e,#1b3658 75%,#855949);color:#fffaf0;isolation:isolate}
+img{display:block;object-fit:cover;width:100%;height:100%}
+.cover img{position:absolute;bottom:0;height:61%;z-index:-1;mask-image:linear-gradient(transparent,#000 55%)}
+.intro{padding:27px 0 192px;text-shadow:0 2px 8px #081932}
+#label,.cat{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:#ffcf89}
+h1{font-size:clamp(31px,9vw,49px);margin:12px 0;line-height:1.04;text-wrap:balance}
+#subline{font-size:15px;margin:0;max-width:31em}
+.cr,.badge{position:absolute;border-radius:20px;right:12px;bottom:12px;background:#0b1c34cd;color:white;font-size:11px;padding:3px 9px}
+.cover .cr{bottom:51px}
+#seg,article,dialog,.box{background:white;border-radius:20px;box-shadow:0 5px 24px #10264410,0 1px 3px #10264412}
+#seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:sticky;top:env(safe-area-inset-top);margin-top:-42px;padding:6px;z-index:5}
+#seg button{border-radius:15px;flex-direction:column;gap:2px;line-height:1.32;padding:9px 2px;min-height:78px}
+#seg small{display:block;font-weight:400;font-size:12px}
+#seg button[aria-pressed=true],.go{background:var(--ink);color:white}
+#seg button[aria-pressed=true] svg{color:#ffcf89}
+#seg button[aria-pressed=false]:hover,.btn:hover,.tt:hover{background:#e2ecf6;color:var(--ink)}
+#wx,footer{font-size:12px;color:var(--mut);margin:12px 2px}
+.tools{margin:24px 0 16px;gap:14px}
+.actions,.line{flex-wrap:wrap}
+.btn,.tt,input[type=search],select{border:1px solid var(--line);padding:9px 15px;border-radius:25px;text-decoration:none}
+#lucky,.warn,#pre{background:#ffe9d6;color:#88390e;border-color:transparent}
+#pre{text-align:center;padding:10px}
+#filters,.box,.bd{padding:20px}
+#filters{display:grid;gap:14px;align-items:center}
+#filters label{display:flex;align-items:center;min-height:44px;gap:8px;font-size:14px}
+input[type=range],input[type=search]{width:100%;min-width:0}
+#active button,.tt{background:var(--soft);border:0;padding:7px 12px;border-radius:14px;text-align:left}
+#active:not(:empty){margin-bottom:16px}
+article{overflow:hidden;min-width:0}
+.ph{position:relative;aspect-ratio:1.8;background:var(--ink)}
+.feature .ph{aspect-ratio:1.48}
+.ph img{position:absolute}
+.badge{top:14px;left:14px;bottom:auto;right:auto;color:#522d0a;background:#ffcf89;font-weight:bold;font-size:14px;padding:6px 13px}
+.cat{color:#96461b}
+h3{margin:8px 0 15px;font-size:27px}
+.line{font-size:14px;color:var(--mut);margin:7px 0;flex-wrap:nowrap}
+.line svg{color:var(--blue)}
+.slot{display:flex;align-items:center;gap:6px;margin:7px 0;font-size:14px}
+.slot b{flex:none;white-space:nowrap;min-width:2.6em;text-align:center;background:#faead8;border-radius:10px;padding:6px 8px}
+.note{border-left:3px solid #f58543;padding:6px 12px;font-size:14px;margin:14px 0;color:#45536a}
+.bd p{margin:13px 0}
+.grid{display:grid;gap:22px;align-items:start}
+.day,.box{margin:30px 0 15px}
+.day small{font:500 14px var(--tx);letter-spacing:0}
+.rain{background:#e6eff8}
+.bald ul{padding:0;list-style:none}
+.bald li+li{border-top:1px solid var(--line);padding-top:15px;margin-top:15px}
+.bald strong{display:block;font: bold 21px var(--hd);margin:7px 0}
+footer{padding:22px 0 36px;border-top:1px solid var(--line)}
+dialog{padding:0;width:min(94%,625px);max-height:90dvh;border:0;color:inherit;overscroll-behavior:contain}
+dialog::backdrop{background:#061733b5;backdrop-filter:blur(4px)}
+body:has(dialog[open]),body.lock{overflow:hidden}
+.close{position:sticky;top:10px;float:right;margin:10px 10px -54px 0;background:white;z-index:4;width:44px;border-radius:50%;font-size:26px}
+dialog .ph .heart{right:66px}
+#toast:not(:empty){position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:12px 20px;border-radius:24px;z-index:20;width:max-content;max-width:90%}
+/* Pop-up „In den Kalender?“ (Bottom-Sheet, mobile-first, Ziele >= 44 px, schließbar per Tippen daneben/Esc) */
+.sheet{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sh-bg{position:absolute;inset:0;background:rgba(20,18,15,.42)}
+.sh{position:relative;width:100%;max-width:560px;max-height:88vh;overflow:auto;background:var(--card);border-radius:20px 20px 0 0;padding:10px 18px calc(16px + env(safe-area-inset-bottom,0px));padding-left:max(18px,calc(18px + env(safe-area-inset-left,0px)));padding-right:max(18px,calc(18px + env(safe-area-inset-right,0px)));
+ box-shadow:0 -8px 30px rgba(20,18,15,.22);-webkit-overflow-scrolling:touch}
+.sh::before{content:"";display:block;width:38px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 10px}
+.sh h2{font:800 20px/1.15 var(--hd);margin:0 0 2px}.sh .en{margin:0;font:700 15px/1.3 var(--tx)}.sh .eo{margin:2px 0 0;font-size:13px;color:var(--mut)}
+.sh fieldset{border:0;margin:12px 0 0;padding:0;display:grid;gap:6px}.sh legend{font:700 12px var(--tx);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:6px;padding:0}
+.sh label{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 12px;border-radius:12px;background:var(--soft);font:600 15px var(--tx);cursor:pointer}
+.sh label:has(input:checked){background:#E3ECF6;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}
+.sh input[type=radio]{width:20px;height:20px;margin:0;accent-color:var(--blue);flex:none}
+.sh .hint{margin:12px 0 0;font-size:12.5px;line-height:1.4;color:var(--mut)}
+.sh .warn{margin:12px 0 0;font:600 13px/1.4 var(--tx);color:#8E2F1B;background:#FCE6DE;border-radius:12px;padding:9px 11px}
+.sh .row{display:flex;gap:8px;margin-top:14px}.sh .row .btn{flex:1 1 0}
+.btn.no{background:var(--soft);color:var(--ink);border:0;font:700 14.5px/1.2 var(--tx);cursor:pointer}
+.sh .st{margin:12px 0 0;font:600 14px/1.4 var(--tx);color:var(--green)}
+.sh .fb{display:inline-flex;align-items:center;min-height:44px;color:var(--blue);font:700 14px var(--tx);text-decoration:none}
+.sh .fbt{margin:0;font-size:12.5px;color:var(--mut);line-height:1.4}
+.ph .heart{position:absolute;right:10px;top:10px}
+/* Gemeinsames Herz (EIN Herz je Event für die ganze Familie, WE-15) */
+.heart{width:48px;height:48px;border:0;border-radius:999px;background:rgba(255,255,255,.92);color:#7A7068;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+ box-shadow:0 2px 10px rgba(30,20,10,.22);-webkit-tap-highlight-color:transparent;padding:0;position:relative;z-index:2;touch-action:manipulation}
+.heart svg{width:25px;height:25px;overflow:visible}.heart path{fill:none;stroke:currentColor;stroke-width:2.1;stroke-linejoin:round}
+.heart.on{color:#E0384F}.heart.on path{fill:#E0384F}
+.heart:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.heart.wait{opacity:.85}
+.hmsg{position:absolute;right:62px;top:20px;background:rgba(20,18,15,.82);color:#fff;font:600 12px/1.25 var(--tx);padding:6px 9px;border-radius:9px;white-space:normal;max-width:min(220px,calc(100% - 72px));z-index:2}
+.bald li{position:relative;padding-right:58px}.bald li .heart{position:absolute;right:0;top:10px;box-shadow:0 1px 4px rgba(30,20,10,.16);background:var(--soft)}
+.bald li:first-child .heart{top:2px}.bald li .hmsg{right:56px;top:12px}
+@media (prefers-reduced-motion:no-preference){.heart{transition:transform .15s,color .2s}.heart:active{transform:scale(.88)}
+ .heart.pop svg{animation:hp .42s cubic-bezier(.3,1.6,.5,1)}@keyframes hp{0%{transform:scale(.6)}55%{transform:scale(1.25)}100%{transform:scale(1)}}
+ .heart.pop::after{content:"";position:absolute;inset:-4px;border-radius:999px;border:2px solid #E0384F;animation:hr .5s ease-out forwards}@keyframes hr{from{transform:scale(.7);opacity:.9}to{transform:scale(1.45);opacity:0}}}
+@media(max-width:365px){nav svg{display:none}.btn{padding:8px 11px}.bd{padding:15px}}
+@media(min-width:700px){
+ .wrap{width:min(90%,1190px)}
+ .bar{height:76px}nav{width:auto;order:0;gap:25px}nav button{height:76px;font-size:15px}
+ .cover img{right:0;width:72%;height:100%;mask-image:linear-gradient(90deg,transparent,#000 60%)}
+ .intro{padding:52px 0 99px}.intro>*{width:58%}
+ h1{font-size:clamp(42px,4.35vw,68px);margin:19px 0}
+ #label{font-size:14px}#subline{font-size:18px}
+ #seg{padding:9px;margin-top:-49px}#seg button{font-size:17px}
+ #seg small{font-size:14px}.cover .cr{bottom:62px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #filters{grid-template-columns:1fr 1fr}
+ .feature .ph{aspect-ratio:2}
+ .feature h3,h2{font-size:36px}
+ .tools{margin:30px 0 22px}
+ .sheet{align-items:center;padding:24px}.sh{max-width:480px;border-radius:20px}
+}
+@media(min-width:1000px){
+ #seg button{flex-direction:row;gap:13px;text-align:left}
+ #seg svg{width:27px;height:27px}
+ .grid:has(>article:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
+ .feature{display:grid;grid-template-columns:1fr 1fr}
+ .feature .ph{aspect-ratio:auto;min-height:420px}
+ .feature .bd{padding:30px}
+ #filters{grid-template-columns:1fr auto 1fr auto auto}
+}
+.cover:not(:has(img)) .intro{padding-bottom:85px}
+@media(min-width:700px){.cover:not(:has(img)) .intro>*{width:85%}}
+summary{cursor:pointer;min-height:44px;font-weight:bold;padding:10px 0}
+details{border-top:1px solid var(--line);margin-bottom:14px}
+#seg button{min-width:0}
+#seg span{max-width:100%}
+nav svg{fill:none;stroke:currentColor;stroke-width:2}
+#seg .brief{display:none}
+@media(max-width:699px){
+ #seg button{position:relative;overflow:hidden;max-height:180px}
+ #seg.compact button{min-height:44px;max-height:44px}
+ #seg.compact button>:not(.brief){visibility:hidden}
+ #seg.compact .brief{display:block;position:absolute;white-space:nowrap;font-size:clamp(11px,3.4vw,14px)}
+}
+@media(max-width:699px) and (prefers-reduced-motion:no-preference){
+ #seg button{transition:min-height .2s ease,max-height .25s ease}
+}
+#choices [aria-pressed=true]{background:var(--ink);color:white}
+#add{margin:12px 0 20px}
+</style></head><body>
+<div id="page">
+<div id="pre" hidden></div>
+<header><div class="wrap bar">
+<div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#f58543" d="M20 1Q22 17 38 19Q22 21 20 38Q18 21 2 19Q18 17 20 1"/><path fill="#112644" d="M32 0Q33 7 40 8Q33 9 32 16Q31 9 24 8Q31 7 32 0M6 24Q7 30 13 31Q7 32 6 39Q5 32 0 31Q5 30 6 24"/></svg>Familienzeit</div>
+<nav aria-label="Ansicht"><button data-view="discover">Entdecken</button><button data-view="saved">Merkliste</button><button data-view="plan">Mein Plan</button></nav>
+<div class="place row" id="place"></div></div></header>
+<section class="cover" id="cover"><div class="wrap intro"><div id="label"></div><h1 id="headline"></h1><p id="subline"></p></div></section>
+<main class="wrap">
+<div id="seg" role="group" aria-label="Tag auswählen"></div>
+<div id="wx"></div>
+<div class="tools"><h2 id="heading"></h2><div class="actions" id="controls">
+<button class="btn" id="toggle" aria-expanded="false" aria-controls="filters">Filter</button>
+<button class="btn" id="lucky">Überrasch uns</button></div></div>
+<div id="filters" class="box" hidden>
+<input type="search" placeholder="Titel, Ort, Thema …" aria-label="Suchen" id="query">
+<label><input type="checkbox" id="free">Nur kostenlos/günstig</label>
+<div><label for="drive">Max. Fahrzeit <output id="limit"></output></label><input id="drive" type="range" min="0"></div>
+<select id="inside" aria-label="Drinnen oder draußen"><option>Alle</option><option>Drinnen</option><option>Draußen</option></select>
+<button class="btn" id="reset">Zurücksetzen</button></div>
+<div class="actions" id="active"></div>
+<div id="board"></div><footer id="foot"></footer>
+</main></div>
+<dialog id="detail" aria-labelledby="eventTitle"><button class="close" aria-label="Schließen" autofocus>×</button><div id="content"></div></dialog>
+<div id="toast" role="status"></div>
+<div class="sheet" id="sheet" hidden><div class="sh-bg" data-close></div>
+<div class="sh" role="dialog" aria-modal="true" aria-labelledby="shT">
+<h2 id="shT">In den Kalender?</h2><p class="en" id="shN"></p><p class="eo" id="shO"></p>
+<fieldset id="shL"><legend>Termin wählen</legend></fieldset>
+<p class="warn" id="shW" hidden></p>
+<p class="hint">Das iPhone zeigt den Termin erst als Vorschau. Dort lässt sich unter „Kalender“ meist wählen, wohin er kommt; sonst landet er im Standardkalender (Einstellungen › Apps › Kalender). Später verschieben: Termin öffnen › Kalender.</p>
+<div class="row"><button type="button" class="btn no" id="shX" data-close>Abbrechen</button><a class="btn go" id="shOk" href="#" rel="noopener">In Kalender übernehmen</a></div>
+<div id="shS" hidden><p class="st" role="status">Kalender wird geöffnet …</p>
+<a class="fb" id="shFb" href="#" target="_blank" rel="noopener">Funktioniert nicht? Termin als Datei öffnen</a>
+<p class="fbt">Oder in Safari oben auf ⬇︎ (Downloads) tippen und die .ics-Datei öffnen.</p></div>
+</div></div>
+<script>
+const D={"friday": "2026-12-18", "label": "Wochenende 18. – 20. Dezember 2026", "headline": "Letzte Ponys, Eismärchen und der Weihnachtsmarkt auf der Festung", "subline": "4. Advent · Für euch drei ausgesucht · Sohn 4 · Raum Dresden", "location": {"name": "Dresden", "lat": 51.05, "lon": 13.74}, "hero_bild": "bilder/2026-12-18/hero.jpg", "hero_alt": "Winterabend über einer Altstadt mit Weihnachtsmarkt, Familie geht auf die Lichter zu", "hero_quelle": "KI-Symbolbild", "rain": "Wird es nass oder eisig: Das Eismärchen läuft drinnen in der Eishalle, das Kasper-Theater in der Alten Feuerwache, der Weihnachts-Circus im großen Zelt und der Indoor-Markt KOMPLEX45 in Pirna ganz im Trockenen. Zum Austoben nebenan das Geibeltbad Pirna (Sa 10–22, So 10–21 Uhr; 2 Stunden Familie 27 € plus 1,50 € Wochenendaufschlag pro Person).", "footer": "Fahrzeiten geschätzt · Angaben laut Veranstalterseiten (geprüft 13.12.2026), vor dem Losfahren kurz prüfen. Alle Bilder sind KI-Symbolbilder.", "days": [{"key": "fr", "label": "Freitag", "date": "18.12.", "iso": "2026-12-18", "items": [{"id": "dackel-fr", "cat": "Bahn-Tipp · Dampfzug am Abend", "title": "Adventszauber mit dem Lößnitzdackel", "text": "Zusätzliche Abendfahrt mit der Dampflok durch den winterlichen Lößnitzgrund nach Moritzburg und zurück – für euren kleinen Fahrzeugfan der Bahn-Tipp der Woche. Es ist eine ruhige Fahrt mit Sitzplatz, der Veranstalter bietet sie auch für Weihnachtsfeiern an.", "time": "Fr 17:56–19 Uhr · ab Radebeul Ost", "starts": ["17:56"], "end": "19:00", "drive": "ca. 20 Min", "price": "Regulärer SDG-Tarif, mit Deutschlandticket 12 € Zuschlag pro Person", "indoor": true, "tags": ["bahn", "fahrzeuge"], "where": "Bahnhof Radebeul Ost, Radebeul", "note": "Mitfahren ist ohne Reservierung möglich. Ihr könnt Tee mitbringen.", "url": "https://www.loessnitzgrundbahn.de/veranstaltungen/v/e/adventszauber-20261212/", "linktext": "Adventszauber-Fahrten bei der Lößnitzgrundbahn", "bild": "bilder/2026-12-18/dampflok.jpg", "bild_quelle": "KI-Symbolbild", "bild_typ": "ki", "bild_alt": "Dampflokzug mit beleuchteten Wagen im verschneiten Tal in der Dämmerung", "like_id": "adventszauber-mit-dem-loessnitzdackel-2026-12-18", "like_meta": {"name": "Adventszauber mit dem Lößnitzdackel", "datum": "2026-12-18", "kategorie": "Bahn-Tipp · Dampfzug am Abend", "merkmale": ["bahn", "fahrzeuge", "drinnen"], "ort": "Bahnhof Radebeul Ost, Radebeul", "woche": "2026-12-18"}, "ics": [{"label": "17:56", "k": "2026-12-18T17:56"}], "drive_min": 20, "maps_url": "https://www.google.com/maps/dir/?api=1&destination=Bahnhof%20Radebeul%20Ost%2C%20Radebeul", "is_free": false, "day_short": "Fr", "bild_key": "2bdf6e66f0"}, {"id": "komplex-fr", "cat": "Geheimtipp Umland · Indoor-Markt", "title": "Adventsfinale im KOMPLEX45", "text": "Der wetterunabhängige Indoor-Weihnachtsmarkt in Pirna: Kinderschnitzeljagd, Fotobox, eine Ausstellung und Kunsthandwerk – trocken, warm und zum Herumlaufen statt Stillsitzen.", "time": "Fr 16–20 Uhr", "starts": ["16:00"], "end": "20:00", "dauer_min": 120, "drive": "ca. 30 Min", "price": "Erw. 2 €, Kinder bis 14 Jahre frei", "indoor": true, "tags": ["markt", "fest"], "where": "KOMPLEX45, Rottwerndorfer Straße 45n, 01796 Pirna", "note": "Kostenlose Parkplätze, direkte Haltestelle Geibeltbad. Gleich nebenan liegt das Geibeltbad zum Planschen.", "url": "https://komplex45.de/weihnachtsmarkt/", "linktext": "Programm des Indoor-Weihnachtsmarkts", "bild": "bilder/2026-12-18/indoor.jpg", "bild_quelle": "KI-Symbolbild", "bild_typ": "ki", "bild_alt": "Gemütlicher Indoor-Weihnachtsmarkt in einer Halle mit Lichterketten und Holzbuden", "like_id": "adventsfinale-im-komplex45-2026-12-18", "like_meta": {"name": "Adventsfinale im KOMPLEX45", "datum": "2026-12-18", "kategorie": "Geheimtipp Umland · Indoor-Markt", "merkmale": ["markt", "fest", "drinnen"], "ort": "KOMPLEX45, Rottwerndorfer Straße 45n, 01796 Pirna", "woche": "2026-12-18"}, "ics": [{"label": "16:00", "k": "2026-12-18T16:00"}], "drive_min": 30, "maps_url": "https://www.google.com/maps/dir/?api=1&destination=KOMPLEX45%2C%20Rottwerndorfer%20Stra%C3%9Fe%2045n%2C%2001796%20Pirna", "is_free": false, "day_short": "Fr", "bild_key": "f8162164ec"}]}, {"key": "sa", "label": "Samstag", "date": "19.12.", "iso": "2026-12-19", "items": [{"id": "hofewiese-sa", "cat": "Geheimtipp Umland · Hof & Tiere", "title": "Heideweihnacht auf der Hofewiese", "text": "Folgeevent an eurem Herz-Ort: ein kleiner Weihnachtsmarkt mitten in der Dresdner Heide, mit Alpakas, Imker, Feuerkörben und 120 Teddys an der Hausfassade. Gegen 15 Uhr spielen die sächsischen Hofmusikanten Blechbläsermusik. Das Ponyreiten gibt es erst am Sonntag.", "time": "Sa bis 19 Uhr · Hofmusikanten ca. 15 Uhr", "starts": ["15:00"], "end": "19:00", "dauer_min": 90, "drive": "ca. 25 Min", "price": "Eintritt nicht angegeben", "indoor": false, "tags": ["fest", "tiere", "markt"], "where": "Landgut Hofewiese, Gänsefuß 55, 01465 Langebrück", "note": "Der Beginn am Samstag steht beim Landgut nicht dabei, geöffnet ist bis 19 Uhr.", "url": "https://landgut-hofewiese.de/heideweihnacht-19-12-20-12-2026/", "linktext": "Heideweihnacht beim Landgut Hofewiese", "bild": "bilder/2026-12-18/hofewiese.jpg", "bild_quelle": "KI-Symbolbild", "bild_typ": "ki", "bild_alt": "Zotteliges Pony im Schnee vor Feuerkörben und Lichterketten", "like_id": "heideweihnacht-auf-der-hofewiese-2026-12-19", "like_meta": {"name": "Heideweihnacht auf der Hofewiese", "datum": "2026-12-19", "kategorie": "Geheimtipp Umland · Hof & Tiere", "merkmale": ["fest", "tiere", "markt", "draussen"], "ort": "Landgut Hofewiese, Gänsefuß 55, 01465 Langebrück", "woche": "2026-12-18"}, "ics": [{"label": "15:00", "k": "2026-12-19T15:00"}], "drive_min": 25, "maps_url": "https://www.google.com/maps/dir/?api=1&destination=Landgut%20Hofewiese%2C%20G%C3%A4nsefu%C3%9F%2055%2C%2001465%20Langebr%C3%BCck", "is_free": false, "day_short": "Sa", "bild_key": "af76ce2ae4"}, {"id": "eis-sa", "cat": "Märchen auf dem Eis · drinnen", "title": "Eismärchen „Frau Holle“", "text": "Über 100 kleine und große Eiskunstläufer erzählen das Märchen auf dem Eis, drinnen und im Warmen. Märchen auf Eis ist Staunen statt Stillsitzen-Pflicht – ein Highlight, wenn es draußen ungemütlich ist.", "time": "Sa 13 und 17 Uhr", "starts": ["13:00", "17:00"], "dauer_min": 90, "drive": "ca. 10 Min", "price": "Kinder 3–15 Jahre 11 €, Erw. 16 €", "indoor": true, "tags": ["theater", "eis"], "where": "JOYNEXT Arena, Dresden", "note": "Dauer steht beim Veranstalter nicht dabei, Karten gibt es online.", "url": "https://eismaerchen.de/", "linktext": "Eismärchen mit Terminen und Karten", "bild": "bilder/2026-12-18/eis.jpg", "bild_quelle": "KI-Symbolbild", "bild_typ": "ki", "bild_alt": "Eiskunstläuferin im weißen Kleid im Scheinwerferlicht in einer Eishalle", "like_id": "eismaerchen-frau-holle-2026-12-19", "like_meta": {"name": "Eismärchen „Frau Holle“", "datum": "2026-12-19", "kategorie": "Märchen auf dem Eis · drinnen", "merkmale": ["theater", "eis", "drinnen"], "ort": "JOYNEXT Arena, Dresden", "woche": "2026-12-18"}, "ics": [{"label": "13:00", "k": "2026-12-19T13:00"}, {"label": "17:00", "k": "2026-12-19T17:00"}], "drive_min": 10, "maps_url": "https://www.google.com/maps/dir/?api=1&destination=JOYNEXT%20Arena%2C%20Dresden", "is_free": false, "day_short": "Sa", "time_chips": ["13:00", "17:00"], "time_rest": "Sa", "bild_key": "abb81c1f2a"}, {"id": "kasper-sa", "cat": "Kasper · Handpuppentheater", "title": "Kasper in der Alten Feuerwache", "text": "Turbulentes Handpuppentheater für Kinder ab 4 Jahren – ein Kasper-Termin ganz in der Nähe, nach dem Geschmack eures Sohnes und mit Herz-Garantie für kurze Stücke.", "time": "Sa 16 Uhr", "starts": ["16:00"], "dauer_min": 60, "drive": "ca. 15 Min", "price": "Erw. 9 €, Kinder 8 € (nicht nachgeprüft)", "indoor": true, "tags": ["theater", "kasper"], "where": "Puppentheater Alte Feuerwache, Fidelio-F.-Finke-Str. 4, Dresden-Loschwitz", "note": "Der Titel „Kasper und das Weihnachtsfest“ stammt aus dem Kulturkalender, der Spielplan des Puppentheaters nennt die Termine ohne Stückname. Karten kostenlos reservierbar.", "url": "https://www.puppentheater-vollmann.de/spielplan.html", "linktext": "Spielplan und Reservierung beim Puppentheater Vollmann", "bild": "bilder/2026-12-18/kasper.jpg", "bild_quelle": "KI-Symbolbild", "bild_typ": "ki", "bild_alt": "Handpuppen-Bühne mit rotem Vorhang und Kasper in Zipfelmütze, Kinder schauen zu", "like_id": "kasper-in-der-alten-feuerwache-2026-12-19", "like_meta": {"name": "Kasper in der Alten Feuerwache", "datum": "2026-12-19", "kategorie": "Kasper · Handpuppentheater", "merkmale": ["theater", "kasper", "drinnen"], "ort": "Puppentheater Alte Feuerwache, Fidelio-F.-Finke-Str. 4, Dresden-Loschwitz", "woche": "2026-12-18"}, "ics": [{"label": "16:00", "k": "2026-12-19T16:00"}], "drive_min": 15, "maps_url": "https://www.google.com/maps/dir/?api=1&destination=Puppentheater%20Alte%20Feuerwache%2C%20Fidelio-F.-Finke-Str.%204%2C%20Dresden-Loschwitz", "is_free": false, "day_short": "Sa", "bild_key": "c0c7a7a68e"}, {"id": "dwc-sa", "cat": "Großes Event · Zirkus mit Tieren", "title": "Dresdner Weihnachts-Circus", "text": "Artistik, Clowns und Tierdressuren unter der großen Circuskuppel, laut Veranstalter für alle Altersgruppen. Passt zu eurem Circus-Magic-Herz, allerdings mit längerer Sitzzeit.", "time": "Sa 14 und 19 Uhr", "starts": ["14:00", "19:00"], "dauer_min": 120, "drive": "ca. 15 Min", "price": "Kinder 3–14 Jahre ermäßigt, Preise im Ticketshop", "indoor": true, "tags": ["zirkus", "tiere"], "where": "Zeltstadt Washingtonstraße 2, Dresden", "note": "Die Uhrzeiten stammen aus der Recherche (Kulturkalender/Ticketanbieter), bitte im Shop prüfen. Restkarten ab 11 Uhr am Kassenwagen.", "url": "https://dwc.de/", "linktext": "Dresdner Weihnachts-Circus mit Programm und Tickets", "bild": "bilder/2026-12-18/zirkus.jpg", "bild_quelle": "KI-Symbolbild", "bild_typ": "ki", "bild_alt": "Großes gestreiftes Zirkuszelt mit Lichterketten im Schnee, Familie geht zum Eingang", "like_id": "dresdner-weihnachts-circus-2026-12-19", "like_meta": {"name": "Dresdner Weihnachts-Circus", "datum": "2026-12-19", "kategorie": "Großes Event · Zirkus mit Tieren", "merkmale": ["zirkus", "tiere", "drinnen"], "ort": "Zeltstadt Washingtonstraße 2, Dresden", "woche": "2026-12-18"}, "ics": [{"label": "14:00", "k": "2026-12-19T14:00"}, {"label": "19:00", "k": "2026-12-19T19:00"}], "drive_min": 15, "maps_url": "https://www.google.com/maps/dir/?api=1&destination=Zeltstadt%20Washingtonstra%C3%9Fe%202%2C%20Dresden", "is_free": false, "day_short": "Sa", "time_chips": ["14:00", "19:00"], "time_rest": "Sa", "bild_key": "202ba3ef6a"}, {"id": "dackel-sa", "cat": "Bahn-Tipp · Dampfzug am Abend", "title": "Adventszauber mit dem Lößnitzdackel", "text": "Zusätzliche Abendfahrt mit der Dampflok durch den winterlichen Lößnitzgrund nach Moritzburg und zurück – für euren kleinen Fahrzeugfan der Bahn-Tipp der Woche. Es ist eine ruhige Fahrt mit Sitzplatz, der Veranstalter bietet sie auch für Weihnachtsfeiern an.", "time": "Sa 17:56–19 Uhr · ab Radebeul Ost", "starts": ["17:56"], "end": "19:00", "drive": "ca. 20 Min", "price": "Regulärer SDG-Tarif, mit Deutschlandticket 12 € Zuschlag pro Person", "indoor": true, "tags": ["bahn", "fahrzeuge"], "where": "Bahnhof Radebeul Ost, Radebeul", "note": "Mitfahren ist ohne Reservierung möglich. Ihr könnt Tee mitbringen.", "url": "https://www.loessnitzgrundbahn.de/veranstaltungen/v/e/adventszauber-20261212/", "linktext": "Adventszauber-Fahrten bei der Lößnitzgrundbahn", "bild": "bilder/2026-12-18/dampflok.jpg", "bild_quelle": "KI-Symbolbild", "bild_typ": "ki", "bild_alt": "Dampflokzug mit beleuchteten Wagen im verschneiten Tal in der Dämmerung", "like_id": "adventszauber-mit-dem-loessnitzdackel-2026-12-18", "like_meta": {"name": "Adventszauber mit dem Lößnitzdackel", "datum": "2026-12-18", "kategorie": "Bahn-Tipp · Dampfzug am Abend", "merkmale": ["bahn", "fahrzeuge", "drinnen"], "ort": "Bahnhof Radebeul Ost, Radebeul", "woche": "2026-12-18"}, "ics": [{"label": "17:56", "k": "2026-12-19T17:56"}], "drive_min": 20, "maps_url": "https://www.google.com/maps/dir/?api=1&destination=Bahnhof%20Radebeul%20Ost%2C%20Radebeul", "is_free": false, "day_short": "Sa", "bild_key": "2bdf6e66f0"}, {"id": "komplex-sa", "cat": "Geheimtipp Umland · Indoor-Markt", "title": "Adventsfinale im KOMPLEX45", "text": "Der wetterunabhängige Indoor-Weihnachtsmarkt in Pirna: Kinderschnitzeljagd, Fotobox, eine Ausstellung und Kunsthandwerk – trocken, warm und zum Herumlaufen statt Stillsitzen.", "time": "Sa 11–20 Uhr", "starts": ["11:00"], "end": "20:00", "dauer_min": 120, "drive": "ca. 30 Min", "price": "Erw. 2 €, Kinder bis 14 Jahre frei", "indoor": true, "tags": ["markt", "fest"], "where": "KOMPLEX45, Rottwerndorfer Straße 45n, 01796 Pirna", "note": "Kostenlose Parkplätze, direkte Haltestelle Geibeltbad. Gleich nebenan liegt das Geibeltbad zum Planschen.", "url": "https://komplex45.de/weihnachtsmarkt/", "linktext": "Programm des Indoor-Weihnachtsmarkts", "bild": "bilder/2026-12-18/indoor.jpg", "bild_quelle": "KI-Symbolbild", "bild_typ": "ki", "bild_alt": "Gemütlicher Indoor-Weihnachtsmarkt in einer Halle mit Lichterketten und Holzbuden", "like_id": "adventsfinale-im-komplex45-2026-12-18", "like_meta": {"name": "Adventsfinale im KOMPLEX45", "datum": "2026-12-18", "kategorie": "Geheimtipp Umland · Indoor-Markt", "merkmale": ["markt", "fest", "drinnen"], "ort": "KOMPLEX45, Rottwerndorfer Straße 45n, 01796 Pirna", "woche": "2026-12-18"}, "ics": [{"label": "11:00", "k": "2026-12-19T11:00"}], "drive_min": 30, "maps_url": "https://www.google.com/maps/dir/?api=1&destination=KOMPLEX45%2C%20Rottwerndorfer%20Stra%C3%9Fe%2045n%2C%2001796%20Pirna", "is_free": false, "day_short": "Sa", "bild_key": "f8162164ec"}]}, {"key": "so", "label": "Sonntag", "date": "20.12.", "iso": "2026-12-20", "items": [{"id": "hofewiese-so", "cat": "Geheimtipp Umland · Hof & Tiere", "title": "Heideweihnacht auf der Hofewiese", "text": "Letzte Chance bis zum Frühjahr: Von 14 bis 16 Uhr kommen die Weihnachtsponys zum Reiten, um 15 Uhr der Weihnachtsmann, vielleicht sogar angeritten, und auch die Goldene Reiterin hat zugesagt. Dazu Alpakas, Imker und der kleine Hofmarkt – genau eure Tier-und-Hof-Richtung.", "time": "So bis 19 Uhr · Ponyreiten 14–16 Uhr · Weihnachtsmann 15 Uhr", "starts": ["14:00", "15:00"], "end": "19:00", "dauer_min": 120, "drive": "ca. 25 Min", "price": "Eintritt und Reitpreis nicht angegeben", "indoor": false, "tags": ["fest", "tiere", "markt"], "top": true, "where": "Landgut Hofewiese, Gänsefuß 55, 01465 Langebrück", "note": "Warm anziehen, das Fest findet draußen statt.", "url": "https://landgut-hofewiese.de/heideweihnacht-19-12-20-12-2026/", "linktext": "Heideweihnacht beim Landgut Hofewiese", "bild": "bilder/2026-12-18/hofewiese.jpg", "bild_quelle": "KI-Symbolbild", "bild_typ": "ki", "bild_alt": "Zotteliges Pony im Schnee vor Feuerkörben und Lichterketten", "like_id": "heideweihnacht-auf-der-hofewiese-2026-12-19", "like_meta": {"name": "Heideweihnacht auf der Hofewiese", "datum": "2026-12-19", "kategorie": "Geheimtipp Umland · Hof & Tiere", "merkmale": ["fest", "tiere", "markt", "draussen"], "ort": "Landgut Hofewiese, Gänsefuß 55, 01465 Langebrück", "woche": "2026-12-18"}, "ics": [{"label": "14:00", "k": "2026-12-20T14:00"}, {"label": "15:00", "k": "2026-12-20T15:00"}], "drive_min": 25, "maps_url": "https://www.google.com/maps/dir/?api=1&destination=Landgut%20Hofewiese%2C%20G%C3%A4nsefu%C3%9F%2055%2C%2001465%20Langebr%C3%BCck", "is_free": false, "day_short": "So", "time_chips": ["14:00", "15:00"], "time_rest": "So bis Ponyreiten – Weihnachtsmann", "bild_key": "af76ce2ae4"}, {"id": "koenigstein-so", "cat": "Großes Event · Weihnachtsmarkt auf der Festung", "title": "Historisch-romantischer Weihnachtsmarkt Festung Königstein", "text": "Euer Herz-Markt hat sein letztes Wochenende: handgezimmerte Stände, ein riesiger Schwibbogen, Märchenspiele, Puppentheater, Scherenschnittkino und ein wettergeschützter Bereich in den Kasematten. Das genaue Bühnenprogramm für den Sonntag ist noch nicht veröffentlicht.", "time": "So 9–19 Uhr · Stände ab 10 Uhr · letzter Einlass 18 Uhr", "starts": ["09:00"], "end": "19:00", "dauer_min": 240, "drive": "ca. 45 Min", "price": "Erwachsene 17 €, Kinder bis 6 Jahre frei (Gratisticket mitbuchen)", "indoor": false, "tags": ["fest", "markt", "theater"], "where": "Festung Königstein, Königstein", "note": "Tickets nur online und fast ausverkauft: laut Veranstalter gibt es nur noch wenige Resttickets für So 20.12., keine Tageskasse. Der Markt läuft auch am Samstag, dafür sind aber keine Tickets mehr im Verkauf.", "url": "https://www.festung-koenigstein.de/de/historisch-romantischer-weihnachtsmarkt-festung-koenigstein.html", "linktext": "Markt und Ticketverkauf der Festung Königstein", "bild": "bilder/2026-12-18/koenigstein.jpg", "bild_quelle": "KI-Symbolbild", "bild_typ": "ki", "bild_alt": "Weihnachtsmarktbuden mit Lichterketten vor einer Festungsmauer am Abend", "like_id": "historisch-romantischer-weihnachtsmarkt-festung-koenigstein-2026-12-20", "like_meta": {"name": "Historisch-romantischer Weihnachtsmarkt Festung Königstein", "datum": "2026-12-20", "kategorie": "Großes Event · Weihnachtsmarkt auf der Festung", "merkmale": ["fest", "markt", "theater", "draussen"], "ort": "Festung Königstein, Königstein", "woche": "2026-12-18"}, "ics": [{"label": "09:00", "k": "2026-12-20T09:00"}], "drive_min": 45, "maps_url": "https://www.google.com/maps/dir/?api=1&destination=Festung%20K%C3%B6nigstein%2C%20K%C3%B6nigstein", "is_free": false, "day_short": "So", "bild_key": "4d40c74075"}, {"id": "striezelkinderfest-so", "cat": "Kinderfest · Zirkus von Kindern", "title": "Striezelkinderfest", "text": "Ein Tag für Kinder auf dem Dresdner Striezelmarkt am Altmarkt. Ab 14 Uhr gibt es den Striezelkinder-Weihnachtszirkus: ein Programm von Kindern für Kinder mit Akrobatik, Zauberei und den Original-Traditionsfiguren.", "time": "So 10–15 Uhr · Weihnachtszirkus ab 14 Uhr", "starts": ["10:00", "14:00"], "end": "15:00", "drive": "ca. 15 Min", "price": "Eintritt nicht angegeben", "indoor": false, "tags": ["fest", "zirkus"], "where": "Altmarkt, Dresden", "note": "Das Fest endet um 15 Uhr.", "url": "https://striezelmarkt.dresden.de/de/events/striezelkinderfest.php", "linktext": "Programm des Striezelkinderfests", "bild": "bilder/2026-12-18/striezel.jpg", "bild_quelle": "KI-Symbolbild", "bild_typ": "ki", "bild_alt": "Weihnachtsmarkt mit kleiner Bühne und Familien am Abend", "like_id": "striezelkinderfest-2026-12-20", "like_meta": {"name": "Striezelkinderfest", "datum": "2026-12-20", "kategorie": "Kinderfest · Zirkus von Kindern", "merkmale": ["fest", "zirkus", "draussen"], "ort": "Altmarkt, Dresden", "woche": "2026-12-18"}, "ics": [{"label": "10:00", "k": "2026-12-20T10:00"}, {"label": "14:00", "k": "2026-12-20T14:00"}], "drive_min": 15, "maps_url": "https://www.google.com/maps/dir/?api=1&destination=Altmarkt%2C%20Dresden", "is_free": false, "day_short": "So", "time_chips": ["10:00", "14:00"], "time_rest": "So – Weihnachtszirkus ab", "bild_key": "f29051a516"}, {"id": "eis-so", "cat": "Märchen auf dem Eis · drinnen", "title": "Eismärchen „Frau Holle“", "text": "Über 100 kleine und große Eiskunstläufer erzählen das Märchen auf dem Eis, drinnen und im Warmen. Märchen auf Eis ist Staunen statt Stillsitzen-Pflicht – ein Highlight, wenn es draußen ungemütlich ist.", "time": "So 10 Uhr", "starts": ["10:00"], "dauer_min": 90, "drive": "ca. 10 Min", "price": "Kinder 3–15 Jahre 11 €, Erw. 16 €", "indoor": true, "tags": ["theater", "eis"], "where": "JOYNEXT Arena, Dresden", "note": "Dauer steht beim Veranstalter nicht dabei, Karten gibt es online.", "url": "https://eismaerchen.de/", "linktext": "Eismärchen mit Terminen und Karten", "bild": "bilder/2026-12-18/eis.jpg", "bild_quelle": "KI-Symbolbild", "bild_typ": "ki", "bild_alt": "Eiskunstläuferin im weißen Kleid im Scheinwerferlicht in einer Eishalle", "like_id": "eismaerchen-frau-holle-2026-12-19", "like_meta": {"name": "Eismärchen „Frau Holle“", "datum": "2026-12-19", "kategorie": "Märchen auf dem Eis · drinnen", "merkmale": ["theater", "eis", "drinnen"], "ort": "JOYNEXT Arena, Dresden", "woche": "2026-12-18"}, "ics": [{"label": "10:00", "k": "2026-12-20T10:00"}], "drive_min": 10, "maps_url": "https://www.google.com/maps/dir/?api=1&destination=JOYNEXT%20Arena%2C%20Dresden", "is_free": false, "day_short": "So", "bild_key": "abb81c1f2a"}, {"id": "kasper-so", "cat": "Kasper · Handpuppentheater", "title": "Kasper in der Alten Feuerwache", "text": "Turbulentes Handpuppentheater für Kinder ab 4 Jahren – ein Kasper-Termin ganz in der Nähe, nach dem Geschmack eures Sohnes und mit Herz-Garantie für kurze Stücke.", "time": "So 10 und 16 Uhr", "starts": ["10:00", "16:00"], "dauer_min": 60, "drive": "ca. 15 Min", "price": "Erw. 9 €, Kinder 8 € (nicht nachgeprüft)", "indoor": true, "tags": ["theater", "kasper"], "where": "Puppentheater Alte Feuerwache, Fidelio-F.-Finke-Str. 4, Dresden-Loschwitz", "note": "Der Titel „Kasper und das Weihnachtsfest“ stammt aus dem Kulturkalender, der Spielplan des Puppentheaters nennt die Termine ohne Stückname. Karten kostenlos reservierbar.", "url": "https://www.puppentheater-vollmann.de/spielplan.html", "linktext": "Spielplan und Reservierung beim Puppentheater Vollmann", "bild": "bilder/2026-12-18/kasper.jpg", "bild_quelle": "KI-Symbolbild", "bild_typ": "ki", "bild_alt": "Handpuppen-Bühne mit rotem Vorhang und Kasper in Zipfelmütze, Kinder schauen zu", "like_id": "kasper-in-der-alten-feuerwache-2026-12-19", "like_meta": {"name": "Kasper in der Alten Feuerwache", "datum": "2026-12-19", "kategorie": "Kasper · Handpuppentheater", "merkmale": ["theater", "kasper", "drinnen"], "ort": "Puppentheater Alte Feuerwache, Fidelio-F.-Finke-Str. 4, Dresden-Loschwitz", "woche": "2026-12-18"}, "ics": [{"label": "10:00", "k": "2026-12-20T10:00"}, {"label": "16:00", "k": "2026-12-20T16:00"}], "drive_min": 15, "maps_url": "https://www.google.com/maps/dir/?api=1&destination=Puppentheater%20Alte%20Feuerwache%2C%20Fidelio-F.-Finke-Str.%204%2C%20Dresden-Loschwitz", "is_free": false, "day_short": "So", "time_chips": ["10:00", "16:00"], "time_rest": "So", "bild_key": "c0c7a7a68e"}, {"id": "dwc-so", "cat": "Großes Event · Zirkus mit Tieren", "title": "Dresdner Weihnachts-Circus", "text": "Artistik, Clowns und Tierdressuren unter der großen Circuskuppel, laut Veranstalter für alle Altersgruppen. Passt zu eurem Circus-Magic-Herz, allerdings mit längerer Sitzzeit.", "time": "So 11 und 16 Uhr", "starts": ["11:00", "16:00"], "dauer_min": 120, "drive": "ca. 15 Min", "price": "Kinder 3–14 Jahre ermäßigt, Preise im Ticketshop", "indoor": true, "tags": ["zirkus", "tiere"], "where": "Zeltstadt Washingtonstraße 2, Dresden", "note": "Die Uhrzeiten stammen aus der Recherche (Kulturkalender/Ticketanbieter), bitte im Shop prüfen. Restkarten ab 11 Uhr am Kassenwagen.", "url": "https://dwc.de/", "linktext": "Dresdner Weihnachts-Circus mit Programm und Tickets", "bild": "bilder/2026-12-18/zirkus.jpg", "bild_quelle": "KI-Symbolbild", "bild_typ": "ki", "bild_alt": "Großes gestreiftes Zirkuszelt mit Lichterketten im Schnee, Familie geht zum Eingang", "like_id": "dresdner-weihnachts-circus-2026-12-19", "like_meta": {"name": "Dresdner Weihnachts-Circus", "datum": "2026-12-19", "kategorie": "Großes Event · Zirkus mit Tieren", "merkmale": ["zirkus", "tiere", "drinnen"], "ort": "Zeltstadt Washingtonstraße 2, Dresden", "woche": "2026-12-18"}, "ics": [{"label": "11:00", "k": "2026-12-20T11:00"}, {"label": "16:00", "k": "2026-12-20T16:00"}], "drive_min": 15, "maps_url": "https://www.google.com/maps/dir/?api=1&destination=Zeltstadt%20Washingtonstra%C3%9Fe%202%2C%20Dresden", "is_free": false, "day_short": "So", "time_chips": ["11:00", "16:00"], "time_rest": "So", "bild_key": "202ba3ef6a"}, {"id": "komplex-so", "cat": "Geheimtipp Umland · Indoor-Markt", "title": "Adventsfinale im KOMPLEX45", "text": "Der wetterunabhängige Indoor-Weihnachtsmarkt in Pirna: Kinderschnitzeljagd, Fotobox, eine Ausstellung und Kunsthandwerk – trocken, warm und zum Herumlaufen statt Stillsitzen.", "time": "So 11–18 Uhr", "starts": ["11:00"], "end": "18:00", "dauer_min": 120, "drive": "ca. 30 Min", "price": "Erw. 2 €, Kinder bis 14 Jahre frei", "indoor": true, "tags": ["markt", "fest"], "where": "KOMPLEX45, Rottwerndorfer Straße 45n, 01796 Pirna", "note": "Kostenlose Parkplätze, direkte Haltestelle Geibeltbad. Gleich nebenan liegt das Geibeltbad zum Planschen.", "url": "https://komplex45.de/weihnachtsmarkt/", "linktext": "Programm des Indoor-Weihnachtsmarkts", "bild": "bilder/2026-12-18/indoor.jpg", "bild_quelle": "KI-Symbolbild", "bild_typ": "ki", "bild_alt": "Gemütlicher Indoor-Weihnachtsmarkt in einer Halle mit Lichterketten und Holzbuden", "like_id": "adventsfinale-im-komplex45-2026-12-18", "like_meta": {"name": "Adventsfinale im KOMPLEX45", "datum": "2026-12-18", "kategorie": "Geheimtipp Umland · Indoor-Markt", "merkmale": ["markt", "fest", "drinnen"], "ort": "KOMPLEX45, Rottwerndorfer Straße 45n, 01796 Pirna", "woche": "2026-12-18"}, "ics": [{"label": "11:00", "k": "2026-12-20T11:00"}], "drive_min": 30, "maps_url": "https://www.google.com/maps/dir/?api=1&destination=KOMPLEX45%2C%20Rottwerndorfer%20Stra%C3%9Fe%2045n%2C%2001796%20Pirna", "is_free": false, "day_short": "So", "bild_key": "f8162164ec"}]}], "bald": [{"when": "27.–30.12., 14–19 Uhr", "title": "Winterzauber im Miniaturpark Kleine Sächsische Schweiz", "text": "Beleuchtete Miniaturwelten, Fahrten mit dem Weihnachtsexpress und ein Wichtel-Quiz in Stadt Wehlen, ca. 40 Min. Erw. 12 €, ermäßigt 8 €.", "url": "https://kleine-saechsische-schweiz.de/veranstaltung/winterzauber-2026-im-miniaturpark/", "linktext": "Winterzauber im Miniaturpark", "tags": ["fest", "fahrzeuge"], "like_id": "winterzauber-im-miniaturpark-kleine-saechsische-schweiz-bald-2026-12-18", "like_meta": {"name": "Winterzauber im Miniaturpark Kleine Sächsische Schweiz", "datum": "27.–30.12., 14–19 Uhr", "kategorie": "Bald", "merkmale": ["fest", "fahrzeuge"], "ort": "", "woche": "2026-12-18"}}, {"when": "noch bis 3.1.2027", "title": "Dresdner Weihnachts-Circus", "text": "Der Circus spielt bis 3. Januar, also auch in den Weihnachtsferien. Karten früh sichern, am Kassenwagen gibt es ab 11 Uhr Restkarten.", "url": "https://dwc.de/", "linktext": "Dresdner Weihnachts-Circus", "vvk": true, "tags": ["zirkus"], "like_id": "dresdner-weihnachts-circus-bald-2026-12-18", "like_meta": {"name": "Dresdner Weihnachts-Circus", "datum": "noch bis 3.1.2027", "kategorie": "Bald", "merkmale": ["zirkus"], "ort": "", "woche": "2026-12-18"}}], "termine": {"adventszauber-mit-dem-loessnitzdackel-2026-12-18": [{"k": "2026-12-18T17:56", "iso": "2026-12-18", "label": "Fr 18.12. · 17:56 Uhr", "short": "Fr 17:56", "file": "adventszauber-mit-dem-loessnitzdackel-2026-12-18-1756.ics", "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Familie Dresden//Wochenend-Planer//DE\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:adventszauber-mit-dem-loessnitzdackel-2026-12-18-20261218T1656@wochenen\r\n de-dresden\r\nDTSTAMP:20261213T110334Z\r\nDTSTART:20261218T165600Z\r\nDTEND:20261218T180000Z\r\nSUMMARY:Adventszauber mit dem Lößnitzdackel\r\nLOCATION:Bahnhof Radebeul Ost\\, Radebeul\r\nURL:https://www.loessnitzgrundbahn.de/veranstaltungen/v/e/adventszauber-202\r\n 61212/\r\nDESCRIPTION:Zusätzliche Abendfahrt mit der Dampflok durch den winterlichen\r\n  Lößnitzgrund nach Moritzburg und zurück – für euren kleinen Fahrzeu\r\n gfan der Bahn-Tipp der Woche. Es ist eine … Zeit: Fr 17:56–19 Uhr · a\r\n b Radebeul Ost. Preis: Regulärer SDG-Tarif\\, mit Deutschlandticket 12 €\r\n  Zuschlag pro Person.\\nInfos: https://www.loessnitzgrundbahn.de/veranstalt\r\n ungen/v/e/adventszauber-20261212/\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"}, {"k": "2026-12-19T17:56", "iso": "2026-12-19", "label": "Sa 19.12. · 17:56 Uhr", "short": "Sa 17:56", "file": "adventszauber-mit-dem-loessnitzdackel-2026-12-19-1756.ics", "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Familie Dresden//Wochenend-Planer//DE\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:adventszauber-mit-dem-loessnitzdackel-2026-12-18-20261219T1656@wochenen\r\n de-dresden\r\nDTSTAMP:20261213T110334Z\r\nDTSTART:20261219T165600Z\r\nDTEND:20261219T180000Z\r\nSUMMARY:Adventszauber mit dem Lößnitzdackel\r\nLOCATION:Bahnhof Radebeul Ost\\, Radebeul\r\nURL:https://www.loessnitzgrundbahn.de/veranstaltungen/v/e/adventszauber-202\r\n 61212/\r\nDESCRIPTION:Zusätzliche Abendfahrt mit der Dampflok durch den winterlichen\r\n  Lößnitzgrund nach Moritzburg und zurück – für euren kleinen Fahrzeu\r\n gfan der Bahn-Tipp der Woche. Es ist eine … Zeit: Sa 17:56–19 Uhr · a\r\n b Radebeul Ost. Preis: Regulärer SDG-Tarif\\, mit Deutschlandticket 12 €\r\n  Zuschlag pro Person.\\nInfos: https://www.loessnitzgrundbahn.de/veranstalt\r\n ungen/v/e/adventszauber-20261212/\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"}], "adventsfinale-im-komplex45-2026-12-18": [{"k": "2026-12-18T16:00", "iso": "2026-12-18", "label": "Fr 18.12. · 16:00 Uhr", "short": "Fr 16:00", "file": "adventsfinale-im-komplex45-2026-12-18-1600.ics", "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Familie Dresden//Wochenend-Planer//DE\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:adventsfinale-im-komplex45-2026-12-18-20261218T1500@wochenende-dresden\r\nDTSTAMP:20261213T110334Z\r\nDTSTART:20261218T150000Z\r\nDTEND:20261218T190000Z\r\nSUMMARY:Adventsfinale im KOMPLEX45\r\nLOCATION:KOMPLEX45\\, Rottwerndorfer Straße 45n\\, 01796 Pirna\r\nURL:https://komplex45.de/weihnachtsmarkt/\r\nDESCRIPTION:Der wetterunabhängige Indoor-Weihnachtsmarkt in Pirna: Kinders\r\n chnitzeljagd\\, Fotobox\\, eine Ausstellung und Kunsthandwerk – trocken\\, \r\n warm und zum Herumlaufen statt Stillsitzen. Zeit: Fr 16–20 Uhr. Preis: E\r\n rw. 2 €\\, Kinder bis 14 Jahre frei.\\nInfos: https://komplex45.de/weihnac\r\n htsmarkt/\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"}, {"k": "2026-12-19T11:00", "iso": "2026-12-19", "label": "Sa 19.12. · 11:00 Uhr", "short": "Sa 11:00", "file": "adventsfinale-im-komplex45-2026-12-19-1100.ics", "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Familie Dresden//Wochenend-Planer//DE\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:adventsfinale-im-komplex45-2026-12-18-20261219T1000@wochenende-dresden\r\nDTSTAMP:20261213T110334Z\r\nDTSTART:20261219T100000Z\r\nDTEND:20261219T190000Z\r\nSUMMARY:Adventsfinale im KOMPLEX45\r\nLOCATION:KOMPLEX45\\, Rottwerndorfer Straße 45n\\, 01796 Pirna\r\nURL:https://komplex45.de/weihnachtsmarkt/\r\nDESCRIPTION:Der wetterunabhängige Indoor-Weihnachtsmarkt in Pirna: Kinders\r\n chnitzeljagd\\, Fotobox\\, eine Ausstellung und Kunsthandwerk – trocken\\, \r\n warm und zum Herumlaufen statt Stillsitzen. Zeit: Sa 11–20 Uhr. Preis: E\r\n rw. 2 €\\, Kinder bis 14 Jahre frei.\\nInfos: https://komplex45.de/weihnac\r\n htsmarkt/\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"}, {"k": "2026-12-20T11:00", "iso": "2026-12-20", "label": "So 20.12. · 11:00 Uhr", "short": "So 11:00", "file": "adventsfinale-im-komplex45-2026-12-20-1100.ics", "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Familie Dresden//Wochenend-Planer//DE\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:adventsfinale-im-komplex45-2026-12-18-20261220T1000@wochenende-dresden\r\nDTSTAMP:20261213T110334Z\r\nDTSTART:20261220T100000Z\r\nDTEND:20261220T170000Z\r\nSUMMARY:Adventsfinale im KOMPLEX45\r\nLOCATION:KOMPLEX45\\, Rottwerndorfer Straße 45n\\, 01796 Pirna\r\nURL:https://komplex45.de/weihnachtsmarkt/\r\nDESCRIPTION:Der wetterunabhängige Indoor-Weihnachtsmarkt in Pirna: Kinders\r\n chnitzeljagd\\, Fotobox\\, eine Ausstellung und Kunsthandwerk – trocken\\, \r\n warm und zum Herumlaufen statt Stillsitzen. Zeit: So 11–18 Uhr. Preis: E\r\n rw. 2 €\\, Kinder bis 14 Jahre frei.\\nInfos: https://komplex45.de/weihnac\r\n htsmarkt/\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"}], "heideweihnacht-auf-der-hofewiese-2026-12-19": [{"k": "2026-12-19T15:00", "iso": "2026-12-19", "label": "Sa 19.12. · 15:00 Uhr", "short": "Sa 15:00", "file": "heideweihnacht-auf-der-hofewiese-2026-12-19-1500.ics", "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Familie Dresden//Wochenend-Planer//DE\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:heideweihnacht-auf-der-hofewiese-2026-12-19-20261219T1400@wochenende-dr\r\n esden\r\nDTSTAMP:20261213T110334Z\r\nDTSTART:20261219T140000Z\r\nDTEND:20261219T180000Z\r\nSUMMARY:Heideweihnacht auf der Hofewiese\r\nLOCATION:Landgut Hofewiese\\, Gänsefuß 55\\, 01465 Langebrück\r\nURL:https://landgut-hofewiese.de/heideweihnacht-19-12-20-12-2026/\r\nDESCRIPTION:Folgeevent an eurem Herz-Ort: ein kleiner Weihnachtsmarkt mitte\r\n n in der Dresdner Heide\\, mit Alpakas\\, Imker\\, Feuerkörben und 120 Teddy\r\n s an der Hausfassade. Gegen 15 Uhr spielen … Zeit: Sa bis 19 Uhr · Hofm\r\n usikanten ca. 15 Uhr. Preis: Eintritt nicht angegeben.\\nInfos: https://lan\r\n dgut-hofewiese.de/heideweihnacht-19-12-20-12-2026/\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"}, {"k": "2026-12-20T14:00", "iso": "2026-12-20", "label": "So 20.12. · 14:00 Uhr", "short": "So 14:00", "file": "heideweihnacht-auf-der-hofewiese-2026-12-20-1400.ics", "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Familie Dresden//Wochenend-Planer//DE\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:heideweihnacht-auf-der-hofewiese-2026-12-19-20261220T1300@wochenende-dr\r\n esden\r\nDTSTAMP:20261213T110334Z\r\nDTSTART:20261220T130000Z\r\nDTEND:20261220T150000Z\r\nSUMMARY:Heideweihnacht auf der Hofewiese\r\nLOCATION:Landgut Hofewiese\\, Gänsefuß 55\\, 01465 Langebrück\r\nURL:https://landgut-hofewiese.de/heideweihnacht-19-12-20-12-2026/\r\nDESCRIPTION:Letzte Chance bis zum Frühjahr: Von 14 bis 16 Uhr kommen die W\r\n eihnachtsponys zum Reiten\\, um 15 Uhr der Weihnachtsmann\\, vielleicht soga\r\n r angeritten\\, und auch die Goldene … Zeit: So bis 19 Uhr · Ponyreiten \r\n 14–16 Uhr · Weihnachtsmann 15 Uhr. Preis: Eintritt und Reitpreis nicht \r\n angegeben.\\nInfos: https://landgut-hofewiese.de/heideweihnacht-19-12-20-12\r\n -2026/\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"}, {"k": "2026-12-20T15:00", "iso": "2026-12-20", "label": "So 20.12. · 15:00 Uhr", "short": "So 15:00", "file": "heideweihnacht-auf-der-hofewiese-2026-12-20-1500.ics", "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Familie Dresden//Wochenend-Planer//DE\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:heideweihnacht-auf-der-hofewiese-2026-12-19-20261220T1400@wochenende-dr\r\n esden\r\nDTSTAMP:20261213T110334Z\r\nDTSTART:20261220T140000Z\r\nDTEND:20261220T160000Z\r\nSUMMARY:Heideweihnacht auf der Hofewiese\r\nLOCATION:Landgut Hofewiese\\, Gänsefuß 55\\, 01465 Langebrück\r\nURL:https://landgut-hofewiese.de/heideweihnacht-19-12-20-12-2026/\r\nDESCRIPTION:Letzte Chance bis zum Frühjahr: Von 14 bis 16 Uhr kommen die W\r\n eihnachtsponys zum Reiten\\, um 15 Uhr der Weihnachtsmann\\, vielleicht soga\r\n r angeritten\\, und auch die Goldene … Zeit: So bis 19 Uhr · Ponyreiten \r\n 14–16 Uhr · Weihnachtsmann 15 Uhr. Preis: Eintritt und Reitpreis nicht \r\n angegeben.\\nInfos: https://landgut-hofewiese.de/heideweihnacht-19-12-20-12\r\n -2026/\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"}], "eismaerchen-frau-holle-2026-12-19": [{"k": "2026-12-19T13:00", "iso": "2026-12-19", "label": "Sa 19.12. · 13:00 Uhr", "short": "Sa 13:00", "file": "eismaerchen-frau-holle-2026-12-19-1300.ics", "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Familie Dresden//Wochenend-Planer//DE\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:eismaerchen-frau-holle-2026-12-19-20261219T1200@wochenende-dresden\r\nDTSTAMP:20261213T110334Z\r\nDTSTART:20261219T120000Z\r\nDTEND:20261219T133000Z\r\nSUMMARY:Eismärchen „Frau Holle“\r\nLOCATION:JOYNEXT Arena\\, Dresden\r\nURL:https://eismaerchen.de/\r\nDESCRIPTION:Über 100 kleine und große Eiskunstläufer erzählen das Märc\r\n hen auf dem Eis\\, drinnen und im Warmen. Märchen auf Eis ist Staunen stat\r\n t Stillsitzen-Pflicht – ein Highlight\\, wenn es … Zeit: Sa 13 und 17 U\r\n hr. Preis: Kinder 3–15 Jahre 11 €\\, Erw. 16 €.\\nInfos: https://eisma\r\n erchen.de/\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"}, {"k": "2026-12-19T17:00", "iso": "2026-12-19", "label": "Sa 19.12. · 17:00 Uhr", "short": "Sa 17:00", "file": "eismaerchen-frau-holle-2026-12-19-1700.ics", "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Familie Dresden//Wochenend-Planer//DE\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:eismaerchen-frau-holle-2026-12-19-20261219T1600@wochenende-dresden\r\nDTSTAMP:20261213T110334Z\r\nDTSTART:20261219T160000Z\r\nDTEND:20261219T173000Z\r\nSUMMARY:Eismärchen „Frau Holle“\r\nLOCATION:JOYNEXT Arena\\, Dresden\r\nURL:https://eismaerchen.de/\r\nDESCRIPTION:Über 100 kleine und große Eiskunstläufer erzählen das Märc\r\n hen auf dem Eis\\, drinnen und im Warmen. Märchen auf Eis ist Staunen stat\r\n t Stillsitzen-Pflicht – ein Highlight\\, wenn es … Zeit: Sa 13 und 17 U\r\n hr. Preis: Kinder 3–15 Jahre 11 €\\, Erw. 16 €.\\nInfos: https://eisma\r\n erchen.de/\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"}, {"k": "2026-12-20T10:00", "iso": "2026-12-20", "label": "So 20.12. · 10:00 Uhr", "short": "So 10:00", "file": "eismaerchen-frau-holle-2026-12-20-1000.ics", "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Familie Dresden//Wochenend-Planer//DE\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:eismaerchen-frau-holle-2026-12-19-20261220T0900@wochenende-dresden\r\nDTSTAMP:20261213T110334Z\r\nDTSTART:20261220T090000Z\r\nDTEND:20261220T103000Z\r\nSUMMARY:Eismärchen „Frau Holle“\r\nLOCATION:JOYNEXT Arena\\, Dresden\r\nURL:https://eismaerchen.de/\r\nDESCRIPTION:Über 100 kleine und große Eiskunstläufer erzählen das Märc\r\n hen auf dem Eis\\, drinnen und im Warmen. Märchen auf Eis ist Staunen stat\r\n t Stillsitzen-Pflicht – ein Highlight\\, wenn es … Zeit: So 10 Uhr. Pre\r\n is: Kinder 3–15 Jahre 11 €\\, Erw. 16 €.\\nInfos: https://eismaerchen.\r\n de/\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"}], "kasper-in-der-alten-feuerwache-2026-12-19": [{"k": "2026-12-19T16:00", "iso": "2026-12-19", "label": "Sa 19.12. · 16:00 Uhr", "short": "Sa 16:00", "file": "kasper-in-der-alten-feuerwache-2026-12-19-1600.ics", "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Familie Dresden//Wochenend-Planer//DE\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:kasper-in-der-alten-feuerwache-2026-12-19-20261219T1500@wochenende-dres\r\n den\r\nDTSTAMP:20261213T110334Z\r\nDTSTART:20261219T150000Z\r\nDTEND:20261219T160000Z\r\nSUMMARY:Kasper in der Alten Feuerwache\r\nLOCATION:Puppentheater Alte Feuerwache\\, Fidelio-F.-Finke-Str. 4\\, Dresden-\r\n Loschwitz\r\nURL:https://www.puppentheater-vollmann.de/spielplan.html\r\nDESCRIPTION:Turbulentes Handpuppentheater für Kinder ab 4 Jahren – ein K\r\n asper-Termin ganz in der Nähe\\, nach dem Geschmack eures Sohnes und mit H\r\n erz-Garantie für kurze Stücke. Zeit: Sa 16 Uhr. Preis: Erw. 9 €\\, Kind\r\n er 8 € (nicht nachgeprüft).\\nInfos: https://www.puppentheater-vollmann.\r\n de/spielplan.html\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"}, {"k": "2026-12-20T10:00", "iso": "2026-12-20", "label": "So 20.12. · 10:00 Uhr", "short": "So 10:00", "file": "kasper-in-der-alten-feuerwache-2026-12-20-1000.ics", "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Familie Dresden//Wochenend-Planer//DE\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:kasper-in-der-alten-feuerwache-2026-12-19-20261220T0900@wochenende-dres\r\n den\r\nDTSTAMP:20261213T110334Z\r\nDTSTART:20261220T090000Z\r\nDTEND:20261220T100000Z\r\nSUMMARY:Kasper in der Alten Feuerwache\r\nLOCATION:Puppentheater Alte Feuerwache\\, Fidelio-F.-Finke-Str. 4\\, Dresden-\r\n Loschwitz\r\nURL:https://www.puppentheater-vollmann.de/spielplan.html\r\nDESCRIPTION:Turbulentes Handpuppentheater für Kinder ab 4 Jahren – ein K\r\n asper-Termin ganz in der Nähe\\, nach dem Geschmack eures Sohnes und mit H\r\n erz-Garantie für kurze Stücke. Zeit: So 10 und 16 Uhr. Preis: Erw. 9 €\r\n \\, Kinder 8 € (nicht nachgeprüft).\\nInfos: https://www.puppentheater-vo\r\n llmann.de/spielplan.html\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"}, {"k": "2026-12-20T16:00", "iso": "2026-12-20", "label": "So 20.12. · 16:00 Uhr", "short": "So 16:00", "file": "kasper-in-der-alten-feuerwache-2026-12-20-1600.ics", "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Familie Dresden//Wochenend-Planer//DE\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:kasper-in-der-alten-feuerwache-2026-12-19-20261220T1500@wochenende-dres\r\n den\r\nDTSTAMP:20261213T110334Z\r\nDTSTART:20261220T150000Z\r\nDTEND:20261220T160000Z\r\nSUMMARY:Kasper in der Alten Feuerwache\r\nLOCATION:Puppentheater Alte Feuerwache\\, Fidelio-F.-Finke-Str. 4\\, Dresden-\r\n Loschwitz\r\nURL:https://www.puppentheater-vollmann.de/spielplan.html\r\nDESCRIPTION:Turbulentes Handpuppentheater für Kinder ab 4 Jahren – ein K\r\n asper-Termin ganz in der Nähe\\, nach dem Geschmack eures Sohnes und mit H\r\n erz-Garantie für kurze Stücke. Zeit: So 10 und 16 Uhr. Preis: Erw. 9 €\r\n \\, Kinder 8 € (nicht nachgeprüft).\\nInfos: https://www.puppentheater-vo\r\n llmann.de/spielplan.html\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"}], "dresdner-weihnachts-circus-2026-12-19": [{"k": "2026-12-19T14:00", "iso": "2026-12-19", "label": "Sa 19.12. · 14:00 Uhr", "short": "Sa 14:00", "file": "dresdner-weihnachts-circus-2026-12-19-1400.ics", "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Familie Dresden//Wochenend-Planer//DE\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:dresdner-weihnachts-circus-2026-12-19-20261219T1300@wochenende-dresden\r\nDTSTAMP:20261213T110334Z\r\nDTSTART:20261219T130000Z\r\nDTEND:20261219T150000Z\r\nSUMMARY:Dresdner Weihnachts-Circus\r\nLOCATION:Zeltstadt Washingtonstraße 2\\, Dresden\r\nURL:https://dwc.de/\r\nDESCRIPTION:Artistik\\, Clowns und Tierdressuren unter der großen Circuskup\r\n pel\\, laut Veranstalter für alle Altersgruppen. Passt zu eurem Circus-Mag\r\n ic-Herz\\, allerdings mit längerer Sitzzeit. Zeit: Sa 14 und 19 Uhr. Preis\r\n : Kinder 3–14 Jahre ermäßigt\\, Preise im Ticketshop.\\nInfos: https://d\r\n wc.de/\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"}, {"k": "2026-12-19T19:00", "iso": "2026-12-19", "label": "Sa 19.12. · 19:00 Uhr", "short": "Sa 19:00", "file": "dresdner-weihnachts-circus-2026-12-19-1900.ics", "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Familie Dresden//Wochenend-Planer//DE\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:dresdner-weihnachts-circus-2026-12-19-20261219T1800@wochenende-dresden\r\nDTSTAMP:20261213T110334Z\r\nDTSTART:20261219T180000Z\r\nDTEND:20261219T200000Z\r\nSUMMARY:Dresdner Weihnachts-Circus\r\nLOCATION:Zeltstadt Washingtonstraße 2\\, Dresden\r\nURL:https://dwc.de/\r\nDESCRIPTION:Artistik\\, Clowns und Tierdressuren unter der großen Circuskup\r\n pel\\, laut Veranstalter für alle Altersgruppen. Passt zu eurem Circus-Mag\r\n ic-Herz\\, allerdings mit längerer Sitzzeit. Zeit: Sa 14 und 19 Uhr. Preis\r\n : Kinder 3–14 Jahre ermäßigt\\, Preise im Ticketshop.\\nInfos: https://d\r\n wc.de/\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"}, {"k": "2026-12-20T11:00", "iso": "2026-12-20", "label": "So 20.12. · 11:00 Uhr", "short": "So 11:00", "file": "dresdner-weihnachts-circus-2026-12-20-1100.ics", "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Familie Dresden//Wochenend-Planer//DE\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:dresdner-weihnachts-circus-2026-12-19-20261220T1000@wochenende-dresden\r\nDTSTAMP:20261213T110334Z\r\nDTSTART:20261220T100000Z\r\nDTEND:20261220T120000Z\r\nSUMMARY:Dresdner Weihnachts-Circus\r\nLOCATION:Zeltstadt Washingtonstraße 2\\, Dresden\r\nURL:https://dwc.de/\r\nDESCRIPTION:Artistik\\, Clowns und Tierdressuren unter der großen Circuskup\r\n pel\\, laut Veranstalter für alle Altersgruppen. Passt zu eurem Circus-Mag\r\n ic-Herz\\, allerdings mit längerer Sitzzeit. Zeit: So 11 und 16 Uhr. Preis\r\n : Kinder 3–14 Jahre ermäßigt\\, Preise im Ticketshop.\\nInfos: https://d\r\n wc.de/\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"}, {"k": "2026-12-20T16:00", "iso": "2026-12-20", "label": "So 20.12. · 16:00 Uhr", "short": "So 16:00", "file": "dresdner-weihnachts-circus-2026-12-20-1600.ics", "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Familie Dresden//Wochenend-Planer//DE\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:dresdner-weihnachts-circus-2026-12-19-20261220T1500@wochenende-dresden\r\nDTSTAMP:20261213T110334Z\r\nDTSTART:20261220T150000Z\r\nDTEND:20261220T170000Z\r\nSUMMARY:Dresdner Weihnachts-Circus\r\nLOCATION:Zeltstadt Washingtonstraße 2\\, Dresden\r\nURL:https://dwc.de/\r\nDESCRIPTION:Artistik\\, Clowns und Tierdressuren unter der großen Circuskup\r\n pel\\, laut Veranstalter für alle Altersgruppen. Passt zu eurem Circus-Mag\r\n ic-Herz\\, allerdings mit längerer Sitzzeit. Zeit: So 11 und 16 Uhr. Preis\r\n : Kinder 3–14 Jahre ermäßigt\\, Preise im Ticketshop.\\nInfos: https://d\r\n wc.de/\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"}], "historisch-romantischer-weihnachtsmarkt-festung-koenigstein-2026-12-20": [{"k": "2026-12-20T09:00", "iso": "2026-12-20", "label": "So 20.12. · 09:00 Uhr", "short": "So 09:00", "file": "historisch-romantischer-weihnachtsmarkt--2026-12-20-0900.ics", "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Familie Dresden//Wochenend-Planer//DE\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:historisch-romantischer-weihnachtsmarkt-festung-koenigstein-2026-12-20-\r\n 20261220T0800@wochenende-dresden\r\nDTSTAMP:20261213T110334Z\r\nDTSTART:20261220T080000Z\r\nDTEND:20261220T180000Z\r\nSUMMARY:Historisch-romantischer Weihnachtsmarkt Festung Königstein\r\nLOCATION:Festung Königstein\\, Königstein\r\nURL:https://www.festung-koenigstein.de/de/historisch-romantischer-weihnacht\r\n smarkt-festung-koenigstein.html\r\nDESCRIPTION:Euer Herz-Markt hat sein letztes Wochenende: handgezimmerte St\r\n ände\\, ein riesiger Schwibbogen\\, Märchenspiele\\, Puppentheater\\, Schere\r\n nschnittkino und ein wettergeschützter Bereich … Zeit: So 9–19 Uhr ·\r\n  Stände ab 10 Uhr · letzter Einlass 18 Uhr. Preis: Erwachsene 17 €\\, K\r\n inder bis 6 Jahre frei (Gratisticket mitbuchen).\\nInfos: https://www.festu\r\n ng-koenigstein.de/de/historisch-romantischer-weihnachtsmarkt-festung-koeni\r\n gstein.html\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"}], "striezelkinderfest-2026-12-20": [{"k": "2026-12-20T10:00", "iso": "2026-12-20", "label": "So 20.12. · 10:00 Uhr", "short": "So 10:00", "file": "striezelkinderfest-2026-12-20-1000.ics", "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Familie Dresden//Wochenend-Planer//DE\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:striezelkinderfest-2026-12-20-20261220T0900@wochenende-dresden\r\nDTSTAMP:20261213T110334Z\r\nDTSTART:20261220T090000Z\r\nDTEND:20261220T100000Z\r\nSUMMARY:Striezelkinderfest\r\nLOCATION:Altmarkt\\, Dresden\r\nURL:https://striezelmarkt.dresden.de/de/events/striezelkinderfest.php\r\nDESCRIPTION:Ein Tag für Kinder auf dem Dresdner Striezelmarkt am Altmarkt.\r\n  Ab 14 Uhr gibt es den Striezelkinder-Weihnachtszirkus: ein Programm von K\r\n indern für Kinder mit Akrobatik\\, … Zeit: So 10–15 Uhr · Weihnachtsz\r\n irkus ab 14 Uhr. Preis: Eintritt nicht angegeben. Ende nicht angegeben (1 \r\n Std. eingetragen).\\nInfos: https://striezelmarkt.dresden.de/de/events/stri\r\n ezelkinderfest.php\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"}, {"k": "2026-12-20T14:00", "iso": "2026-12-20", "label": "So 20.12. · 14:00 Uhr", "short": "So 14:00", "file": "striezelkinderfest-2026-12-20-1400.ics", "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Familie Dresden//Wochenend-Planer//DE\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:striezelkinderfest-2026-12-20-20261220T1300@wochenende-dresden\r\nDTSTAMP:20261213T110334Z\r\nDTSTART:20261220T130000Z\r\nDTEND:20261220T140000Z\r\nSUMMARY:Striezelkinderfest\r\nLOCATION:Altmarkt\\, Dresden\r\nURL:https://striezelmarkt.dresden.de/de/events/striezelkinderfest.php\r\nDESCRIPTION:Ein Tag für Kinder auf dem Dresdner Striezelmarkt am Altmarkt.\r\n  Ab 14 Uhr gibt es den Striezelkinder-Weihnachtszirkus: ein Programm von K\r\n indern für Kinder mit Akrobatik\\, … Zeit: So 10–15 Uhr · Weihnachtsz\r\n irkus ab 14 Uhr. Preis: Eintritt nicht angegeben. Ende nicht angegeben (1 \r\n Std. eingetragen).\\nInfos: https://striezelmarkt.dresden.de/de/events/stri\r\n ezelkinderfest.php\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"}]}, "like_url": "https://mantledb.sh/v2/fam4e4905600bcc2caacce2708a8f82/likes", "hero_img": "img/c17e48419df4.webp", "weather": {"2026-12-18": {"code": 3, "emoji": "☁️", "text": "bedeckt", "tmax": 6, "tmin": 3, "pp": 7, "ps": 0.0, "wet": false}, "2026-12-19": {"code": 3, "emoji": "☁️", "text": "bedeckt", "tmax": 10, "tmin": 4, "pp": 13, "ps": 0.05, "wet": false}, "2026-12-20": {"code": 51, "emoji": "🌦️", "text": "Niesel", "tmax": 7, "tmin": 4, "pp": 21, "ps": 2.65, "wet": true}}, "weather_ts": "13.12. 12:03", "wmo": {"0": ["☀️", "sonnig"], "1": ["🌤️", "heiter"], "2": ["⛅", "wolkig"], "3": ["☁️", "bedeckt"], "45": ["🌫️", "Nebel"], "48": ["🌫️", "Nebel"], "51": ["🌦️", "Niesel"], "53": ["🌦️", "Niesel"], "55": ["🌧️", "Niesel"], "56": ["🌧️", "Eisregen"], "57": ["🌧️", "Eisregen"], "61": ["🌧️", "Regen"], "63": ["🌧️", "Regen"], "65": ["🌧️", "starker Regen"], "66": ["🌧️", "Eisregen"], "67": ["🌧️", "Eisregen"], "71": ["🌨️", "Schnee"], "73": ["🌨️", "Schnee"], "75": ["❄️", "Schnee"], "77": ["🌨️", "Schnee"], "80": ["🌦️", "Schauer"], "81": ["🌧️", "Schauer"], "82": ["⛈️", "Schauer"], "85": ["🌨️", "Schneeschauer"], "86": ["🌨️", "Schneeschauer"], "95": ["⛈️", "Gewitter"], "96": ["⛈️", "Gewitter"], "99": ["⛈️", "Gewitter"]}},IMG={"2bdf6e66f0": "img/8a0e00d76040.webp", "f8162164ec": "img/1c27f9e04b5d.webp", "af76ce2ae4": "img/f9a4f89cdcec.webp", "abb81c1f2a": "img/75c843d07081.webp", "c0c7a7a68e": "img/ae38c9003bfc.webp", "202ba3ef6a": "img/340b62bb0a59.webp", "4d40c74075": "img/7da22b2e6eae.webp", "f29051a516": "img/a0d108c038ca.webp", "0bb75fd44e": "img/c17e48419df4.webp"};
+const $=id=>document.getElementById(id),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let W=D.weather||{},WX='build',WX_AT='';const days=D.days.filter(d=>d.iso);
+let mode='all';
+const wetDay=d=>!!(W[d.iso]&&W[d.iso].wet),rainy=d=>wetDay(d),shown=d=>mode==='all'||d.key===mode;
+const I={clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',car:'<path d="M5 16h14M6 16l1.5-6h9L18 16M5 16v3h2v-3M17 16v3h2v-3"/><circle cx="8" cy="13.5" r=".6"/><circle cx="16" cy="13.5" r=".6"/>',
+ eur:'<path d="M17 7a6 6 0 1 0 0 10M5 10h8M5 14h8"/>',in:'<path d="M3 11l9-7 9 7M5 10v10h14V10"/>',out:'<path d="M12 3l6 9H6zM12 12v9M8 21h8"/>',pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'};
+const ic=k=>`<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
+function sorted(d,skip){const r=rainy(d);return d.items.filter(it=>it!==skip).map((it,i)=>({it,i})).sort((a,b)=>{
+ const ka=r?(a.it.indoor?0:1):(a.it.top?0:1),kb=r?(b.it.indoor?0:1):(b.it.top?0:1);return ka-kb||a.i-b.i}).map(x=>x.it)}
+function photo(it,badge,hero){const src=IMG[it.bild_key]||'';const ki=it.bild_typ==='ki';
+ return `<div class="ph"><img src="${src}"${it.bild_pos?` style="object-position:${E(it.bild_pos)}"`:""} alt="${E(it.bild_alt||it.title)}" decoding="async"${hero?'':' loading="lazy"'}>${badge?`<span class="badge">${badge}</span>`:''}${heart(it)}<span class="cr${ki?' ki':''}">${ki?'KI-Symbolbild':'Foto: '+E(it.bild_quelle)}</span></div>`}
+function wxNote(){const st=D.weather_ts?'Stand '+E(D.weather_ts)+' Uhr':'kein gespeicherter Stand';
+ if(WX==='live')return `<span class="live">Wetter aktualisiert ${E(WX_AT)} Uhr</span> · Open-Meteo`;
+ if(WX==='fail')return `Wetter: Open-Meteo, ${st} (aktuelles Wetter gerade nicht abrufbar)`;
+ if(WX==='load')return `Wetter: Open-Meteo, ${st} · wird aktualisiert …`;return `Wetter: Open-Meteo, ${st}`}
+// ---------- Live-Wetter (seit 24.10.2026): beim Laden (und beim Zurückkehren nach > 30 Min) frisch von Open-Meteo; Fallback = eingebauter Stand
+let wxLast=0;
+async function liveWx(){if(!days.length)return;const loc=D.location||{lat:51.05,lon:13.74},isos=days.map(d=>d.iso).sort();
+ WX=WX==='live'?'live':'load';$('wx').innerHTML=weather();
+ const q=new URLSearchParams({latitude:loc.lat,longitude:loc.lon,timezone:'Europe/Berlin',start_date:isos[0],end_date:isos[isos.length-1],
+  daily:'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum'});
+ const ac=new AbortController(),to=setTimeout(()=>ac.abort(),5000);
+ try{const r=await fetch('https://api.open-meteo.com/v1/forecast?'+q,{signal:ac.signal,cache:'no-store'});if(!r.ok)throw new Error(r.status);
+  const w=(await r.json()).daily,n={};
+  w.time.forEach((t,i)=>{const c=w.weather_code[i],m=(D.wmo||{})[c]||['🌡️','Wetter'],pp=w.precipitation_probability_max[i],ps=w.precipitation_sum[i];
+   if(w.temperature_2m_max[i]==null)return;
+   n[t]={code:c,emoji:m[0],text:m[1],tmax:Math.round(w.temperature_2m_max[i]),tmin:Math.round(w.temperature_2m_min[i]),pp,ps,wet:!!((pp!=null&&pp>=50)||(ps||0)>=1)}});
+  if(!Object.keys(n).length)throw new Error('leer');
+  W={...W,...n};WX='live';wxLast=Date.now();WX_AT=new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Berlin'});
+ }catch(e){if(WX!=='live')WX='fail'}finally{clearTimeout(to)}
+ render()}
+// ---------- Gemeinsames Herz: EIN Herz je Event für die Familie; Speicher serverseitig (mantledb), localStorage nur Zwischenspeicher/offline
+const LURL=D.like_url,LS='we_likes_v1';let L={};try{L=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){L={}}
+const META={};[...D.days.flatMap(d=>d.items),...(D.bald||[])].forEach(it=>{META[it.like_id]=it.like_meta});
+const HP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.7 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.5 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>';
+const isOn=id=>!!(L[id]&&L[id].liked);
+function heart(it){const id=it.like_id;if(!id)return'';const on=isOn(id);
+ return `<button type="button" class="heart${on?' on':''}" data-like="${E(id)}" aria-pressed="${on}" aria-label="${on?'Gefällt uns – nochmal tippen zum Entfernen':'Gefällt uns'}: ${E(it.title)}">${HP}</button>`}
+function paint(id,msg){document.querySelectorAll(`[data-like="${CSS.escape(id)}"]`).forEach(b=>{const on=isOn(id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
+ b.classList.toggle('wait',!!(L[id]&&L[id].pending));const box=b.parentElement;let m=box.querySelector(':scope>.hmsg');
+ if(msg&&!m){m=document.createElement('span');m.className='hmsg';m.setAttribute('role','status');box.appendChild(m)}if(m){if(msg)m.textContent=msg;else m.remove()}})}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(L))}catch(e){}};
+async function api(m,body){const r=await fetch(LURL,{method:m,headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,cache:'no-store'});
+ if(m==='GET'&&r.status===404)return null;if(!r.ok)throw new Error(r.status);return r.json()}
+let pushN=0;
+async function push(id){const x=L[id];const now=new Date().toISOString();pushN++;
+ const rec={liked:x.liked,ts:x.ts,...(META[id]||{})},patch={likes:{[id]:rec},meta:{updated:now}};
+ try{try{await api('PATCH',patch)}catch(e){if(String(e.message)==='404')await api('POST',{likes:{[id]:rec},meta:{created:now,updated:now}});else throw e}
+  if(L[id]&&L[id].ts===x.ts){delete L[id].pending;save()}paint(id)}
+ catch(e){paint(id,'Nicht gespeichert – nochmal tippen')}
+ finally{pushN--;if(!pushN&&typeof rlLater==='function')rlLater()}}
+async function pull(){if(!LURL)return;try{const s=await api('GET');const srv=(s&&s.likes)||{};
+  for(const [id,v] of Object.entries(srv)){if(!L[id]||!L[id].pending||(L[id].ts||'')<(v.ts||''))L[id]={liked:!!v.liked,ts:v.ts}}
+  for(const id of Object.keys(L))if(!srv[id]&&!L[id].pending)delete L[id];
+  save();if(view==='saved')board();Object.keys(META).forEach(id=>paint(id));Object.keys(L).filter(id=>L[id].pending).forEach(push)}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-like]');if(!b)return;e.preventDefault();const id=b.dataset.like;
+ if(L[id]&&L[id].pending&&b.parentElement.querySelector(':scope>.hmsg')){paint(id,'Speichere …');push(id);return} // nach Fehler: gleicher Zustand nochmal senden, nicht umschalten
+ const on=!isOn(id);L[id]={liked:on,ts:new Date().toISOString(),pending:true};save();paint(id);
+ if(on){document.querySelectorAll(`[data-like="${CSS.escape(id)}"]`).forEach(h=>{h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop')})}
+ if(navigator.vibrate)try{navigator.vibrate(8)}catch(_){}
+ if(!LURL){paint(id,'Nicht gespeichert – nochmal tippen');return}push(id)});
+// ---------- Kalender (WE-21, seit 24.10.2026 ~08:10): Uhrzeit/Symbol antippen -> Pop-up mit ALLEN Terminen des Events am Wochenende (angetippte vorausgewählt);
+// erst „In Kalender übernehmen“ exportiert. Weg: echter, angetippter <a> mit Blob-URL (text/calendar) + download, target _self – so macht es auch
+// add-to-calendar-button (v3.5) auf iOS-Safari. Fallback-Link: data:text/calendar ohne download (Navigation). Keine Erfolgsmeldung: die Seite kann nicht wissen, ob gespeichert wurde.
+const T=D.termine||{},UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
+const STANDALONE=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+const INAPP=IOS&&!STANDALONE&&(/FBAN|FBAV|Instagram|Line\/|GSA\/|MicroMessenger|Snapchat|TikTok|musical_ly|LinkedInApp|Pinterest/.test(UA)||!/Safari\//.test(UA));
+const OTHERBR=IOS&&/CriOS|FxiOS|EdgiOS|OPiOS/.test(UA);
+let shEv=null,shUrl='',shLast=null;
+function shPick(){const k=(document.querySelector('#shL input:checked')||{}).value,t=(T[shEv]||[]).find(x=>x.k===k);if(!t)return;
+ if(shUrl)try{URL.revokeObjectURL(shUrl)}catch(_){}
+ shUrl=URL.createObjectURL(new Blob([t.ics],{type:'text/calendar'}));const a=$('shOk');a.href=shUrl;a.setAttribute('download',t.file);a.target='_self';
+ $('shFb').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(t.ics);$('shS').hidden=!(IOS&&STANDALONE);$('shS').querySelector('.st').hidden=true;$('shX').textContent='Abbrechen'} // Home-Bildschirm: Fallback-Link gleich sichtbar
+function shOpen(b){const id=b.dataset.ev,ts=T[id]||[];if(!ts.length)return;shEv=id;shLast=b;
+ if($('detail').open){$('detail').close();shLast=document.activeElement}
+ $('page').inert=true;
+ const it=D.days.flatMap(d=>d.items).find(x=>x.like_id===id)||{};
+ $('shN').textContent=it.title||'';$('shO').textContent=it.where||'';
+ $('shL').innerHTML='<legend>'+(ts.length>1?'Termin wählen':'Termin')+'</legend>'+ts.map(t=>`<label><input type="radio" name="shk" value="${E(t.k)}"${t.k===b.dataset.k?' checked':''}>${E(t.label)}</label>`).join('');
+ if(!document.querySelector('#shL input:checked'))$('shL').querySelector('input').checked=true;
+ const w=$('shW');w.hidden=!(INAPP||OTHERBR||(IOS&&STANDALONE));w.textContent=(IOS&&STANDALONE)?'Ihr habt die Seite vom Home-Bildschirm geöffnet. Dort nimmt das iPhone Kalenderdateien manchmal nicht an. Klappt es nicht: unten „Termin als Datei öffnen“ tippen oder die Seite einmal in Safari öffnen.':INAPP?'Ihr seid in einem App-Browser (z. B. aus einer Chat-App). Dort kommt der Termin oft nicht im Kalender an. Bitte die Seite in Safari öffnen (Menü ⋯ oder Kompass › „In Safari öffnen“).':
+  OTHERBR?'Chrome/Firefox auf dem iPhone geben Kalenderdateien oft nicht weiter. Am sichersten in Safari öffnen.':'';
+ shPick();$('sheet').hidden=false;document.body.classList.add('lock');b.classList.add('on');
+ setTimeout(()=>{const r=document.querySelector('#shL input:checked');r&&r.focus({preventScroll:true})},30)}
+function shClose(){$('page').inert=false;$('sheet').hidden=true;document.body.classList.remove('lock');document.querySelectorAll('.tt.on').forEach(x=>x.classList.remove('on'));
+ if(shUrl){const u=shUrl;shUrl='';setTimeout(()=>{try{URL.revokeObjectURL(u)}catch(_){}},60000)}if(shLast)try{shLast.focus({preventScroll:true})}catch(_){}rlLater()}
+document.addEventListener('click',e=>{const b=e.target.closest('.tt[data-ev],.tk[data-ev]');if(b){e.preventDefault();shOpen(b)}});
+$('sheet').addEventListener('change',e=>{if(e.target.name==='shk')shPick()});
+$('sheet').addEventListener('click',e=>{if(e.target.closest('[data-close]'))shClose()});
+$('shOk').addEventListener('click',()=>{/* Standardverhalten des Links (Blob-Download) läuft; nur Status, keine Erfolgsbehauptung */$('shS').hidden=false;$('shS').querySelector('.st').hidden=false;$('shX').textContent='Schließen'});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)shClose()});
+// ---------- Auto-Neuladen (seit 24.10.2026, Wunsch des Nutzers: Web-App vom Home-Bildschirm hat keinen Neu-laden-Knopf). KEIN Knopf, KEINE Meldung.
+// Beim Zurückholen (visibilitychange sichtbar, pageshow inkl. bfcache, focus) und beim Start: höchstens alle 60 s die Build-Kennung prüfen –
+// seit 10.11.2026 (GitHub Pages) über die kleine Datei version.json neben der Seite (cache:'no-store' + Cache-Buster, ~100 Byte);
+// fehlt sie (z. B. alte Hosting-Art), Rückfall: eigene Adresse abrufen und nur den Anfang bis <meta name="build"> lesen. Neuer -> Tagesfilter +
+// Scrollposition in sessionStorage sichern und mit Cache-Buster neu laden. Nicht bei offenem Kalender-Pop-up oder laufender Herz-Speicherung (dann danach).
+// Offline/Fehler: still nichts. Schleifenschutz: höchstens 1 Reload je neuer Kennung pro Sitzung.
+const BUILD=(document.querySelector('meta[name="build"]')||{}).content||'',SELF=/^https?:$/.test(location.protocol)?location.origin+location.pathname:'';
+let rlChk=0,rlBusy=false,rlWant='',wkLast=0;
+const ss={get(k){try{return JSON.parse(sessionStorage.getItem(k)||'null')}catch(_){return null}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(_){}},del(k){try{sessionStorage.removeItem(k)}catch(_){}}};
+const tms=x=>{const t=Date.parse(x);return isNaN(t)?0:t};
+async function liveBuild(){const ac=new AbortController(),to=setTimeout(()=>ac.abort(),8000);
+ try{const base=SELF.replace(/[^/]*$/,'');
+  try{const v=await fetch(base+'version.json?_b='+Date.now().toString(36),{cache:'no-store',credentials:'same-origin',signal:ac.signal});
+   if(v.ok){const j=await v.json();if(j&&typeof j.build==='string')return j.build}}catch(e){if(ac.signal.aborted)return ''}
+  const r=await fetch(SELF+'?_b='+Date.now().toString(36),{cache:'no-store',credentials:'same-origin',signal:ac.signal});if(!r.ok)return '';
+  const re=/<meta name="build" content="([^"]+)"/;
+  if(!r.body||!r.body.getReader){const m=(await r.text()).match(re);return m?m[1]:''}
+  const rd=r.body.getReader(),dec=new TextDecoder();let t='';
+  while(t.length<65536){const {done,value}=await rd.read();if(done)break;t+=dec.decode(value,{stream:true});const m=t.match(re);if(m){try{rd.cancel()}catch(_){}try{ac.abort()}catch(_){}return m[1]}}
+  try{rd.cancel()}catch(_){}return ''}
+ catch(e){return ''}finally{clearTimeout(to)}}
+function rlBlocked(){return $('detail').open||!$('sheet').hidden||pushN>0}
+function rlGo(nb){const g=ss.get('we_rl')||{};if(g.b===nb&&g.n>=1)return; // Schleifenschutz
+ if(rlBlocked()){rlWant=nb;return}
+ ss.set('we_rl',{b:nb,n:(g.b===nb?g.n:0)+1,t:Date.now()});ss.set('we_state',{mode,y:Math.round(scrollY),t:Date.now()});
+ document.documentElement.dataset.reload=nb;location.replace(SELF+'?_r='+encodeURIComponent(nb.replace(/\D/g,'')))}
+function rlLater(){if(rlWant&&!rlBlocked()){const nb=rlWant;rlWant='';rlGo(nb)}}
+async function rlCheck(force){if(!SELF||!BUILD||rlBusy||(navigator.onLine===false))return;const now=Date.now();if(!force&&now-rlChk<6e4)return;
+ rlChk=now;rlBusy=true;try{const nb=await liveBuild();if(nb&&nb!==BUILD&&tms(nb)>tms(BUILD))rlGo(nb)}finally{rlBusy=false}}
+function wake(){if(document.visibilityState&&document.visibilityState!=='visible')return;const now=Date.now();if(now-wkLast<2000)return;wkLast=now;
+ pull();if(Date.now()-wxLast>18e5)liveWx();rlCheck(false)}
+document.addEventListener('visibilitychange',wake);addEventListener('pageshow',e=>{if(e.persisted){wkLast=0;rlChk=0;wake()}});addEventListener('focus',wake);addEventListener('online',pull);
+// Navigation und Tagesauswahl
+Object.assign(I,{
+ compass:'<circle cx="12" cy="12" r="10"/><path d="M16 8l-3 6-6 3 3-6z"/>',
+ filter:'<path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/>',
+ spark:'<path d="M10 3Q11 11 18 12Q11 13 10 21Q9 13 2 12Q9 11 10 3ZM19 2V8M16 5H22M19 17V21M17 19H21"/>'
+});
+const nav=[...document.querySelectorAll('nav button')],items=D.days.flatMap(d=>d.items);
+let view='discover',selection=[],timer;
+nav.forEach((b,i)=>{
+ b.insertAdjacentHTML('afterbegin',[ic('compass'),HP,ic('cal')][i]);
+ b.onclick=()=>{view=b.dataset.view;mode='all';reset();render()}
+});
+$('place').innerHTML=ic('pin')+E(D.location.name);
+$('toggle').insertAdjacentHTML('afterbegin',ic('filter'));
+$('lucky').insertAdjacentHTML('afterbegin',ic('spark'));
+if(D.hero_img)$('cover').insertAdjacentHTML('afterbegin',`<img fetchpriority="high" src="${E(D.hero_img)}" alt="${E(D.hero_alt)}">${D.hero_quelle?'<span class="cr">'+E(D.hero_quelle)+'</span>':''}`);
+function toast(msg){
+ clearTimeout(timer);$('toast').textContent=msg;timer=setTimeout(()=>$('toast').textContent='',2900)
+}
+function weather(){return days.length?wxNote():''}
+function forecast(d){
+ const w=W[d.iso];
+ return w?`${w.emoji} ${w.tmax}° / ${w.tmin}° · ${E(w.text)} <small>Regen ${w.pp??'?'} %</small>`:''
+}
+function compactDays(){
+ const seg=$('seg');
+ if(seg.hidden)return;
+ const style=getComputedStyle(seg);
+ seg.classList.toggle('compact',$('cover').getBoundingClientRect().bottom+parseFloat(style.marginTop)<=parseFloat(style.top))
+}
+addEventListener('scroll',compactDays,{passive:true});
+addEventListener('resize',compactDays);
+function render(){
+ const discover=view==='discover',plan=view==='plan';
+ nav.forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
+ $('heading').textContent=discover?'Wochenendtipps':plan?'Mein Plan':'Merkliste';
+ $('cover').hidden=$('seg').hidden=$('wx').hidden=!discover;
+ $('controls').hidden=plan;
+ $('seg').innerHTML=[{key:'all',label:'Alle'},...D.days].map(d=>{
+ const all=d.key==='all',w=W[d.iso];
+ const brief=all?'Alle':d.label.slice(0,2)+(w?' '+w.emoji+' '+w.tmax+'°':'');
+ return `<button data-m="${E(d.key)}" aria-pressed="${mode===d.key}">${all?ic('cal'):''}<span>${E(all?'Alle':(innerWidth>=700?d.label:d.label.slice(0,2))+' '+(d.date||''))}<small>${all?'Wochenende':forecast(d)||'Keine Daten'}</small></span><span class="brief">${E(brief)}</span></button>`
+ }).join('');
+ $('wx').innerHTML=weather();board();compactDays()
+}
+$('seg').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ mode=b.dataset.m;
+ for(const x of $('seg').children)x.setAttribute('aria-pressed',x===b);
+ board();if($('seg').getBoundingClientRect().top<=1)$('seg').scrollIntoView()
+};
+// Filter
+const maximum=Math.max(1,...items.map(i=>i.drive_min||0))+1;
+$('drive').max=maximum;$('drive').value=maximum;
+function panel(open){$('filters').hidden=!open;$('toggle').setAttribute('aria-expanded',open)}
+$('toggle').onclick=()=>panel($('filters').hidden);
+const defaults={query:'',drive:maximum,inside:'Alle'};
+function clearFilter(k){if(k==='free')$('free').checked=false;else $(k).value=defaults[k]}
+function reset(){Object.keys(defaults).concat('free').forEach(clearFilter);panel(false)}
+$('reset').onclick=()=>{reset();board();$('toggle').focus()};
+$('filters').oninput=()=>board();
+$('active').onclick=e=>{if(e.target.dataset.clear){clearFilter(e.target.dataset.clear);board();$('toggle').focus()}};
+function matches(){
+ const q=$('query').value.trim(),free=$('free').checked,drive=+$('drive').value,inside=$('inside').value;
+ const limited=drive<maximum;
+ $('limit').textContent=limited?drive+' Min':'Alle';
+ $('active').innerHTML=Object.entries({query:q,free:free&&'Kostenlos/günstig',drive:limited&&'Bis '+drive+' Min',inside:inside!=='Alle'&&inside})
+ .filter(([,v])=>v).map(([k,v])=>`<button data-clear="${k}">${E(v)} ×</button>`).join('');
+ return it=>(view!=='saved'||isOn(it.like_id))&&(!free||it.is_free)&&(!limited||it.drive_min!=null&&it.drive_min<=drive)
+ &&(inside==='Alle'||!!it.indoor===(inside==='Drinnen'))&&[it.title,it.text,it.cat,it.where,it.note,it.tags,it.when].join(' ').toLowerCase().includes(q.toLowerCase())
+}
+$('lucky').onclick=()=>selection.length?openDetail(selection[Math.floor(Math.random()*selection.length)]):toast('Keine passenden Veranstaltungen gefunden.');
+// Karten und gemeinsame Detailansicht
+const external=(url,label,cls='')=>url?`<a class="${cls}" target="_blank" rel="noopener" href="${E(url)}">${E(label)} ↗</a>`:'';
+const source=i=>external(i.url,i.linktext||i.title+' beim Veranstalter');
+function slot(i,detail){
+ const raw=i.time||'',t=raw.startsWith(i.day_short+' ')?raw.slice(i.day_short.length+1):raw;
+ const single=i.ics.length===1;
+ const chips=i.ics.map(x=>{
+  const attrs=detail?`data-choice="${E(x.k)}"`:`data-ev="${E(i.like_id)}" data-k="${E(x.k)}" aria-haspopup="dialog"`;
+  const label=single&&t?t:x.label+' Uhr';
+  return `<button class="tt" ${attrs} aria-label="${detail?'':'In den Kalender? '}${E(i.day_short)} ${E(x.label)} Uhr">${ic('cal')}${E(label)}</button>`
+ }).join('');
+ const extra=(i.check?'Termin prüfen · ':'')+(single?'':t);
+ return `<div class="slot"><b>${E(i.day_short)}</b><div class="actions">${chips}${extra?`<span>${E(extra)}</span>`:''}</div></div>`
+}
+function card(group,detail=false){
+ const top=group.find(i=>i.top),it=top||group[0],id=E(it.like_id);
+ const different=k=>group.some(x=>x[k]!==it[k]);
+ const line=(icon,value)=>value?`<div class="line">${ic(icon)}<span>${E(value)}</span></div>`:'';
+ const note=x=>x.note||x.warn?`<div class="note ${x.warn?'warn':''}">${x.warn?'Achtung! ':''}${E(x.note||'')}</div>`:'';
+ const route=x=>external(x.maps_url,'Route in Google Maps','btn');
+ const varied=['text','note','warn','price','where','drive','url','indoor'].some(different);
+ const facts=x=>line('pin',x.where)+line('car',[x.drive,x.indoor?'Drinnen':'Draußen'].filter(Boolean).join(' · '))+line('eur',x.price);
+ const copy=x=>`<p>${E(x.text)}</p>${note(x)}`;
+ const times=group.map(i=>slot(i,detail)).join('');
+ const info=x=>facts(x)+copy(x)+(different('where')?route(x):'')+(different('url')?source(x):'');
+ const description=varied?[it,...group.filter(x=>x!==it)].map((x,n)=>{
+  const day=E(D.days.find(d=>d.items.includes(x)).label);
+  return n?`<details ${detail?'open':''}><summary>${day} · Hinweise und Preise</summary>${info(x)}</details>`:`<strong>${day}</strong>${info(x)}`
+ }).join(''):info(it);
+ const terms=T[it.like_id]||[];
+ return `<article class="${top&&!detail?'feature':''}">${photo(it,top?'★ Unser Tipp · '+E(top.day_short):'',top||detail)}
+ <div class="bd"><div class="cat">${E(it.cat)}</div><h3 ${detail?'id="eventTitle"':''}>${E(it.title)}</h3>
+ ${detail&&terms.length?`<div id="choices">${times}</div><div class="actions" id="add"><button class="btn go"></button><button class="tt" data-ev="${id}">In den Kalender</button></div>`:times}
+ ${description}
+ <div class="actions">${detail?'':`<button class="btn go" data-detail="${id}" aria-haspopup="dialog">Details & Plan</button>`}${different('where')?'':route(it)}</div>
+ ${different('url')?'':source(it)}</div></article>`
+}
+function board(){
+ const match=matches();
+ if(view==='plan'){showPlan();return}
+ const groups=new Map();
+ for(const d of D.days.filter(shown))for(const it of sorted(d).filter(match)){
+  if(!groups.has(it.like_id))groups.set(it.like_id,[]);
+  groups.get(it.like_id).push(it)
+ }
+ const top=[...groups.values()].find(g=>g.some(i=>i.top));
+ selection=[...groups.keys()];
+ let html=top?card(top):'';
+ for(const d of D.days.filter(shown)){
+  const list=[...groups.values()].filter(g=>g!==top&&d.items.includes(g[0]));
+  if(!list.length&&!(!d.items.length&&d.empty&&view==='discover'))continue;
+  html+=`<h2 class="day">${E(d.label)} · ${E(d.date)} <small>${forecast(d)} ${rainy(d)?'Drinnen zuerst':''}</small></h2><div class="grid">${list.length?list.map(g=>card(g)).join(''):E(d.empty)}</div>`
+ }
+ const soon=(D.bald||[]).filter(match);
+ if(!html&&!(view==='saved'&&soon.length))html='<p class="box">'+(view==='saved'&&!$('active').children.length?'Noch nichts gemerkt. Tippt beim Entdecken auf ein Herz, um eure Favoriten hier zu sammeln.':'Keine passenden Veranstaltungen. Versucht eine andere Auswahl.')+'</p>';
+ if(view==='discover'&&D.rain)html+=`<section class="box rain"><h2>Bei Regen</h2><p>${E(D.rain)}</p></section>`;
+ if(soon.length)html+=`<section class="box bald"><h2>Bald</h2><ul>${soon.map(b=>`<li>${heart(b)}${E(b.when)}${b.vvk?' · Vorverkauf':''}${b.check?' · Termin prüfen':''}<strong>${E(b.title)}</strong>${E(b.text)}${source(b)}</li>`).join('')}</ul></section>`;
+ $('board').innerHTML=html
+}
+// Plan speichert nur Verweise auf aktuelle Termine
+const storage='we_plan_v1',buffer=15,slots=new Map();
+for(const it of items)for(const x of it.ics){
+ const key=JSON.stringify([it.like_id,x.k]),start=Date.parse(x.k+'Z')/60000;
+ const end=it.end?Date.parse(x.k.slice(0,11)+it.end+'Z')/60000:start+Number(it.dauer_min||60);
+ slots.set(key,{key,it,start,end:end<start?end+1440:end,t:T[it.like_id].find(t=>t.k===x.k)})
+}
+let plan=[];
+try{plan=JSON.parse(localStorage.getItem(storage)||'[]').filter(k=>slots.has(k))}catch{}
+function savePlan(next,msg){
+ try{localStorage.setItem(storage,JSON.stringify(next))}
+ catch{alert('Der Browser konnte den Plan nicht speichern.');return}
+ plan=next;if(view==='plan')showPlan();
+ if(!$('detail').open)toast(msg)
+}
+function togglePlan(key){
+ if(plan.includes(key))return savePlan(plan.filter(k=>k!==key),'Termin entfernt');
+ const x=slots.get(key);
+ for(const k of plan){
+  const y=slots.get(k),[first,last]=x.start<y.start?[x,y]:[y,x];
+  const gap=last.start-first.end,travel=last.it.drive_min||0;
+  if(gap<travel+buffer&&!confirm('Das wird knapp mit „'+y.it.title+'“ ('+y.t.label+'). '+(gap<0?'Die Termine überschneiden sich.':'Für Anfahrt und '+buffer+' Minuten Puffer bleibt zu wenig Zeit.')+' Trotzdem einplanen?'))return
+ }
+ savePlan([...plan,key],'Termin eingeplant')
+}
+function showPlan(){
+ $('board').innerHTML='<p>Dieser Plan gilt nur auf diesem Gerät.</p>'+(!plan.length?'<p class="box">Wählt in den Details einen Termin und tippt auf „In meinen Plan“.</p>':
+ plan.map(k=>slots.get(k)).sort((a,b)=>a.start-b.start).map(({key,it,t})=>`<article class="box"><button class="tt" data-ev="${E(it.like_id)}" data-k="${E(t.k)}">${ic('cal')}${E(t.label)}</button><h3>${E(it.title)}</h3><p>${E(it.where)} · ${E(it.drive)}</p><div class="actions"><button class="btn" data-detail="${E(it.like_id)}" data-start="${E(t.k)}">Details</button>${external(it.maps_url,'Route in Google Maps','btn')}<button class="btn" data-remove="${E(key)}">Entfernen</button></div></article>`).join('')+'<button class="btn" id="empty">Plan leeren</button>')
+}
+function openDetail(id,start){
+ const group=items.filter(i=>i.like_id===id);
+ $('content').innerHTML=card(group,true);
+ if($('choices')){
+  const choices=$('choices').querySelectorAll('[data-choice]');
+  const [add,calendar]=$('add').children;
+  function choose(k){
+   for(const b of choices)b.setAttribute('aria-pressed',b.dataset.choice===k);
+   const key=JSON.stringify([id,k]);
+   calendar.dataset.k=k;
+   add.textContent=plan.includes(key)?'Im Plan ✓ – entfernen':'In meinen Plan';
+   add.onclick=()=>{togglePlan(key);choose(k)}
+  }
+  for(const b of choices)b.onclick=()=>choose(b.dataset.choice);
+  choose(start||choices[0].dataset.choice)
+ }
+ $('detail').showModal();$('detail').scrollTop=0
+}
+$('detail').onclick=e=>{if(e.target===$('detail')||e.target.closest('.close'))$('detail').close()};
+$('detail').onclose=rlLater;
+$('board').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.detail)openDetail(b.dataset.detail,b.dataset.start);
+ if(b.dataset.remove)togglePlan(b.dataset.remove);
+ if(b.id==='empty'&&confirm('Alle Termine aus dem Plan entfernen?'))savePlan([],'Plan geleert')
+};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-like]');
+ if(b){if(view==='saved')board();if(!$('detail').open)toast(isOn(b.dataset.like)?'Gemerkt':'Von der Merkliste entfernt')}
+});
+$('label').textContent=D.label;$('headline').textContent=D.headline;$('subline').textContent=D.subline||'';$('foot').textContent=D.footer||'';$('wx').innerHTML=weather();
+if(D.preview){$('pre').hidden=false;$('pre').textContent=D.preview}
+// Nach Auto-Neuladen: Tagesfilter + Scrollposition zurück (nur wenn gerade gesichert, < 10 Min), Cache-Buster aus der Adresse nehmen
+const ST=ss.get('we_state');ss.del('we_state');if(ST&&Date.now()-ST.t<6e5&&(ST.mode==='all'||D.days.some(d=>d.key===ST.mode)))mode=ST.mode;
+if(/[?&]_r=/.test(location.search))try{history.replaceState(null,'',SELF||location.pathname)}catch(_){}
+render();pull();liveWx();setTimeout(()=>{rlChk=0;rlCheck(true)},1500);
+if(ST&&Date.now()-ST.t<6e5&&ST.y){try{history.scrollRestoration='manual'}catch(_){}requestAnimationFrame(()=>scrollTo(0,ST.y));setTimeout(()=>scrollTo(0,ST.y),350)}
+</script></body></html>
